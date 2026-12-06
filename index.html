@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Стереометрия ЕГЭ (№ 14 / № 15) • 2027–2028 уч. гг.</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --primary: #1e3a8a;
+      --primary-hover: #172554;
+      --primary-light: #eff6ff;
+      --accent: #0d9488;
+      --accent-light: #f0fdfa;
+      --amber: #b45309;
+      --amber-light: #fffbeb;
+      --danger: #b91c1c;
+      --danger-light: #fef2f2;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+    .brand-badge {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+    }
+    nav.nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    nav.nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.4rem 0.7rem;
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+    nav.nav-links a:hover,
+    nav.nav-links a:focus {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+    .hero {
+      background: #1e3a8a;
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 2.5rem 2.25rem;
+      margin-bottom: 2.25rem;
+      box-shadow: 0 12px 30px rgba(30, 58, 138, 0.16);
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      line-height: 1.25;
+      margin-bottom: 1rem;
+      max-width: 900px;
+    }
+    .hero p {
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 820px;
+      font-size: 1.03rem;
+      margin-bottom: 1.75rem;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+    .stat-card strong {
+      display: block;
+      font-size: 1.35rem;
+      margin-bottom: 0.2rem;
+    }
+    .stat-card span {
+      font-size: 0.85rem;
+      opacity: 0.92;
+    }
+
+    section.block {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2.25rem;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 90px;
+    }
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    .section-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 0.4rem;
+    }
+    .section-header h2 {
+      font-size: 1.55rem;
+      color: var(--text);
+    }
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 780px;
+      margin-top: 0.35rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.93rem;
+    }
+    th {
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    .callout {
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 1.15rem 0;
+      border-left: 4px solid var(--primary);
+      background: var(--primary-light);
+      font-size: 0.95rem;
+    }
+    .callout.warn {
+      border-left-color: var(--amber);
+      background: var(--amber-light);
+    }
+    .callout.success {
+      border-left-color: var(--accent);
+      background: var(--accent-light);
+    }
+    .callout.danger {
+      border-left-color: var(--danger);
+      background: var(--danger-light);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      background: #ffffff;
+    }
+    .card h3 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 0.65rem;
+    }
+
+    .math-block {
+      display: block;
+      margin: 0.55rem 0;
+      padding: 0.5rem 0.85rem;
+      background: #f1f5f9;
+      border-radius: 8px;
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 1.08rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      font-size: 0.88em;
+      line-height: 1.15;
+      margin: 0 2px;
+    }
+    .frac > span:first-child {
+      border-bottom: 1px solid currentColor;
+      padding: 0 3px 1px;
+    }
+    .frac > span:last-child {
+      padding: 1px 3px 0;
+    }
+    .vec {
+      display: inline-block;
+      position: relative;
+      font-style: italic;
+    }
+    .vec::after {
+      content: "→";
+      position: absolute;
+      top: -0.62em;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.72em;
+      font-style: normal;
+    }
+    .sqrt {
+      display: inline-flex;
+      align-items: center;
+    }
+    .sqrt-rad {
+      border-top: 1px solid currentColor;
+      padding-left: 2px;
+      padding-right: 2px;
+    }
+
+    /* Вкладки теории на чистом CSS */
+    .theory-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .theory-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .theory-tab {
+      display: inline-block;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+      user-select: none;
+    }
+    .theory-tab:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    #tab-step1:checked ~ .theory-tabs label[for="tab-step1"],
+    #tab-step2:checked ~ .theory-tabs label[for="tab-step2"],
+    #tab-step3:checked ~ .theory-tabs label[for="tab-step3"],
+    #tab-step4:checked ~ .theory-tabs label[for="tab-step4"],
+    #tab-step5:checked ~ .theory-tabs label[for="tab-step5"] {
+      background: #1e3a8a !important;
+      color: #ffffff !important;
+      border-color: #1e3a8a !important;
+    }
+    .theory-panel { display: none; }
+    #tab-step1:checked ~ #step1,
+    #tab-step2:checked ~ #step2,
+    #tab-step3:checked ~ #step3,
+    #tab-step4:checked ~ #step4,
+    #tab-step5:checked ~ #step5 {
+      display: block;
+    }
+
+    .theorem-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1rem;
+      background: #fcfdff;
+    }
+    .theorem-grid {
+      display: grid;
+      grid-template-columns: 1fr 275px;
+      gap: 1.25rem;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .theorem-grid { grid-template-columns: 1fr; }
+    }
+    .diagram-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .diagram-box svg {
+      width: 100%;
+      max-width: 265px;
+      height: auto;
+      display: block;
+    }
+    .diagram-caption {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+      text-align: center;
+      font-weight: 500;
+    }
+    .theorem-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      background: var(--primary-light);
+      color: var(--primary);
+      margin-bottom: 0.45rem;
+    }
+    .theorem-item h4 {
+      font-size: 1.03rem;
+      margin-bottom: 0.45rem;
+    }
+    .theorem-meta {
+      margin-top: 0.6rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed var(--border);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .selector-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0 1.25rem;
+    }
+    .selector-field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+    .selector-field select {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .selector-result {
+      background: #ffffff;
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+
+    /* Фильтры уровней задач на чистом CSS */
+    .lvl-radio {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      align-items: center;
+    }
+    .filter-btn {
+      display: inline-block;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.2s;
+      user-select: none;
+    }
+    #lvl-all:checked ~ .filter-bar label[for="lvl-all"],
+    #lvl-1:checked ~ .filter-bar label[for="lvl-1"],
+    #lvl-2:checked ~ .filter-bar label[for="lvl-2"],
+    #lvl-3:checked ~ .filter-bar label[for="lvl-3"] {
+      background: #1e3a8a !important;
+      color: #ffffff !important;
+      border-color: #1e3a8a !important;
+    }
+    #lvl-1:checked ~ #problemsContainer .problem-card:not([data-level="1"]) { display: none; }
+    #lvl-2:checked ~ #problemsContainer .problem-card:not([data-level="2"]) { display: none; }
+    #lvl-3:checked ~ #problemsContainer .problem-card:not([data-level="3"]) { display: none; }
+
+    .problem-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      margin-bottom: 1.15rem;
+      background: #ffffff;
+    }
+    .problem-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+    .lvl-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+    }
+    .lvl-1 { background: #dcfce7; color: #166534; }
+    .lvl-2 { background: #dbeafe; color: #1e40af; }
+    .lvl-3 { background: #fae8ff; color: #86198f; }
+    .problem-actions {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-sm {
+      border: 1px solid var(--primary);
+      background: #ffffff;
+      color: var(--primary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-sm.primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-sm.accent {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .collapsible-box {
+      display: none;
+      margin-top: 1rem;
+      padding: 1.15rem;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .collapsible-box.open { display: block; }
+    .problem-figure-box {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .problem-figure-box svg {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      display: block;
+    }
+    .why-note {
+      background: #ffffff;
+      border-left: 3px solid var(--accent);
+      padding: 0.65rem 0.9rem;
+      margin: 0.55rem 0 0.85rem;
+      font-size: 0.9rem;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .blank-sheet {
+      background: #ffffff;
+      border: 2px solid #94a3b8;
+      border-radius: 8px;
+      padding: 1.5rem;
+      background-color: #f8fafc;
+    }
+    .blank-inner {
+      background: #ffffff;
+      padding: 1.25rem;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+    .expert-marker {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      margin-left: 0.4rem;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #0d9488;
+      transition: width 0.3s ease;
+    }
+    .check-group {
+      margin-bottom: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px dashed var(--border);
+      cursor: pointer;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 0.22rem;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .topic-pill {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin: 0.25rem 0.35rem 0.25rem 0;
+      background: var(--amber-light);
+      color: var(--amber);
+      border: 1px solid #fde68a;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#top" class="brand">
+      <span class="brand-badge">ЕГЭ • 2027–2028</span>
+      <span>Стереометрия: Задача № 14 / № 15</span>
+    </a>
+    <nav class="nav-links" aria-label="Разделы сайта">
+      <a href="#fipi">1. ФИПИ</a>
+      <a href="#theory">2. Теория</a>
+      <a href="#methods">3. Методы</a>
+      <a href="#tasks">4. Задачник (12)</a>
+      <a href="#blank">5. Бланк № 2</a>
+      <a href="#checklist">6. Самопроверка</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container" id="top">
+
+  <div class="hero">
+    <span class="hero-tag">Учебно-методический комплекс по профильной математике</span>
+    <h1>Изучение и методическая обработка решения стереометрической задачи (№ 14 / № 15) ЕГЭ</h1>
+    <p>Системный навигатор для старшеклассников: от аксиом и выбора оптимального метода до эталонного оформления на бланке ответов № 2 без потери первичных баллов. Работа выполнена ученицей 10 А класса школы МАОУ ЛИТ Бурцевой Александрой.</p>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <strong>3 балла</strong>
+        <span>Максимальный первичный балл</span>
+      </div>
+      <div class="stat-card">
+        <strong>5 ступеней</strong>
+        <span>Иерархия теории «от простого к сложному»</span>
+      </div>
+      <div class="stat-card">
+        <strong>3 метода</strong>
+        <span>Классический, координатный и метод объёмов</span>
+      </div>
+      <div class="stat-card">
+        <strong>12 задач</strong>
+        <span>Трёхуровневый задачник с пояснением каждого шага</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: ФИПИ -->
+  <section class="block" id="fipi">
+    <div class="section-header">
+      <div>
+        <span class="section-num">Раздел 1 • Аналитический этап</span>
+        <h2>Паспорт задачи и анализ требований ФИПИ</h2>
+        <p class="section-desc">Структура экзаменационного задания с развёрнутым ответом, распределение первичных баллов и требования комиссии к математической строгости.</p>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <strong>Методическое примечание (2027–2028 уч. гг.):</strong> Официальные демонстрационные варианты, спецификации и кодификаторы ФИПИ публикуются ежегодно в конце августа предшествующего года. В структуре КИМ ЕГЭ профильного уровня стереометрическая задача второй части имеет номер <strong>14</strong> (в ряде вариантов и сборников — <strong>№ 15</strong>) и оценивается в <strong>3 первичных балла</strong>. Перед экзаменом сверяйте номер задания и критерии по актуальной спецификации ФИПИ.
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Структура двухсоставного задания</h3>
+        <ul style="padding-left: 1.2rem; color: var(--text);">
+          <li style="margin-bottom: 0.6rem;"><strong>Пункт «а» (1 первичный балл):</strong> доказательство геометрического факта (параллельность, перпендикулярность, деление отрезка или объёма в заданном отношении, вид сечения).</li>
+          <li style="margin-bottom: 0.6rem;"><strong>Пункт «б» (2 первичных балла):</strong> вычислительная задача (угол между прямыми, прямой и плоскостью, двугранный угол, расстояние от точки до плоскости или между скрещивающимися прямыми, площадь сечения или объём).</li>
+          <li><strong>Связь пунктов:</strong> результат пункта «а» часто помогает в пункте «б». В пункте «б» разрешается опираться на утверждение пункта «а», даже если сам пункт «а» не доказан.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Главные требования экспертов к обоснованию</h3>
+        <ul style="padding-left: 1.2rem; color: var(--text);">
+          <li style="margin-bottom: 0.6rem;"><strong>Построение сечения:</strong> нужно обосновать, почему плоскость пересекает грань именно по этому отрезку (через аксиомы или параллельные плоскости).</li>
+          <li style="margin-bottom: 0.6rem;"><strong>Обоснование угла и расстояния:</strong> искомый угол или перпендикуляр нужно сначала построить и доказать по определению или признаку.</li>
+          <li><strong>Координатный метод:</strong> необходимо назвать начало координат, направление осей и обосновать, что оси попарно перпендикулярны.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top: 1.25rem;">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 14%;">Баллы</th>
+            <th>Критерии оценивания выполнения задания (обобщённый стандарт ФИПИ)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>3 балла</strong></td>
+            <td>Есть верное доказательство пункта <strong>а</strong> и обоснованно получен верный ответ в пункте <strong>б</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>2 балла</strong></td>
+            <td>Получен обоснованный ответ в пункте <strong>б</strong> ИЛИ есть верное доказательство пункта <strong>а</strong> и при обоснованном решении пункта <strong>б</strong> допущена арифметическая ошибка.</td>
+          </tr>
+          <tr>
+            <td><strong>1 балл</strong></td>
+            <td>Есть верное доказательство пункта <strong>а</strong>, ИЛИ при обоснованном решении пункта <strong>б</strong> допущена арифметическая ошибка, ИЛИ обоснованно получен верный ответ в пункте <strong>б</strong> с опорой на пункт <strong>а</strong> при невыполненном пункте <strong>а</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>0 баллов</strong></td>
+            <td>Решение не соответствует критериям (например, ответ дан без обоснования построения угла/расстояния или есть логическая ошибка).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 2: THEORY -->
+  <section class="block" id="theory">
+    <div class="section-header">
+      <div>
+        <span class="section-num">Раздел 2 • Теоретический этап</span>
+        <h2>Систематизированная теория стереометрии</h2>
+        <p class="section-desc">Иерархия знаний «от простого к сложному»: нажмите на нужную ступень, чтобы открыть соответствующие определения, теоремы и схемы.</p>
+      </div>
+    </div>
+
+    <input type="radio" name="theory_step_group" id="tab-step1" class="theory-radio" checked>
+    <input type="radio" name="theory_step_group" id="tab-step2" class="theory-radio">
+    <input type="radio" name="theory_step_group" id="tab-step3" class="theory-radio">
+    <input type="radio" name="theory_step_group" id="tab-step4" class="theory-radio">
+    <input type="radio" name="theory_step_group" id="tab-step5" class="theory-radio">
+
+    <div class="theory-tabs" role="tablist">
+      <label for="tab-step1" class="theory-tab">Ступень 1. Аксиомы и сечения</label>
+      <label for="tab-step2" class="theory-tab">Ступень 2. Параллельность</label>
+      <label for="tab-step3" class="theory-tab">Ступень 3. Перпендикулярность и ТТП</label>
+      <label for="tab-step4" class="theory-tab">Ступень 4. Углы и расстояния</label>
+      <label for="tab-step5" class="theory-tab">Ступень 5. Координаты, векторы и объёмы</label>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="theory-panel" id="step1">
+      <div class="theorem-item">
+        <div class="theorem-grid">
+          <div>
+            <span class="theorem-badge">База • Аксиомы стереометрии (А1–А3)</span>
+            <h4>Аксиомы принадлежности и пересечения плоскостей</h4>
+            <p><strong>А1:</strong> Через любые три точки, не лежащие на одной прямой, проходит плоскость, и притом только одна.<br>
+            <strong>А2:</strong> Если две точки прямой лежат в плоскости, то все точки прямой лежат в этой плоскости.<br>
+            <strong>А3:</strong> Если две различные плоскости имеют общую точку, то они имеют общую прямую, на которой лежат все общие точки этих плоскостей.</p>
+            <div class="theorem-meta"><strong>Применение в ЕГЭ:</strong> Обоснование построения сечений методом следов и доказательство принадлежности трёх точек одной прямой.</div>
+          </div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 260 175" aria-label="Пересечение двух плоскостей по прямой">
+              <polygon points="20,125 180,125 235,85 75,85" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
+              <text x="35" y="117" font-size="13" font-weight="700" fill="#1e3a8a">α</text>
+              <polygon points="85,22 185,22 165,152 65,152" fill="#e6f7f5" stroke="#0d9488" stroke-width="1.6"/>
+              <text x="166" y="38" font-size="13" font-weight="700" fill="#0d9488">β</text>
+              <line x1="60" y1="105" x2="205" y2="105" stroke="#b91c1c" stroke-width="2.4"/>
+              <text x="195" y="98" font-size="13" font-weight="700" fill="#b91c1c">a</text>
+              <circle cx="105" cy="105" r="3.5" fill="#0f172a"/>
+              <text x="98" y="97" font-size="12" font-weight="600" fill="#0f172a">A</text>
+              <circle cx="155" cy="105" r="3.5" fill="#0f172a"/>
+              <text x="150" y="97" font-size="12" font-weight="600" fill="#0f172a">B</text>
+            </svg>
+            <div class="diagram-caption">Аксиома А3: плоскости α и β пересекаются по прямой <em>a</em></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="theorem-item">
+        <div class="theorem-grid">
+          <div>
+            <span class="theorem-badge">Следствия из аксиом</span>
+            <h4>Способы однозначного задания плоскости</h4>
+            <p>Плоскость однозначно задаётся: 1) тремя точками не на одной прямой; 2) прямой и точкой вне её; 3) двумя пересекающимися прямыми; 4) двумя параллельными прямыми.</p>
+            <div class="theorem-meta"><strong>Применение в ЕГЭ:</strong> Позволяет показать, что фигуры лежат в одной плоскости, и применять к ним планиметрию (подобие, теорему Менелая, теорему косинусов).</div>
+          </div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 260 175" aria-label="Задание плоскости двумя пересекающимися прямыми">
+              <polygon points="20,140 195,140 240,40 65,40" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+              <text x="72" y="58" font-size="13" font-weight="700" fill="#1e3a8a">α</text>
+              <line x1="65" y1="118" x2="195" y2="62" stroke="#1e3a8a" stroke-width="2"/>
+              <line x1="80" y1="60" x2="180" y2="122" stroke="#0d9488" stroke-width="2"/>
+              <circle cx="130" cy="90" r="3.8" fill="#b91c1c"/>
+              <text x="126" y="79" font-size="12" font-weight="700" fill="#0f172a">M</text>
+              <text x="192" y="75" font-size="12" font-weight="600" fill="#1e3a8a">a</text>
+              <text x="176" y="114" font-size="12" font-weight="600" fill="#0d9488">b</text>
+            </svg>
+            <div class="diagram-caption">Пересекающиеся прямые <em>a</em> и <em>b</em> (в точке <em>M</em>) задают плоскость α</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="theorem-item">
+        <div class="theorem-grid">
+          <div>
+            <span class="theorem-badge">Алгоритмическое правило</span>
+            <h4>Три правила построения сечений многогранников</h4>
+            <p>1) Соединяем отрезком две точки секущей плоскости, лежащие в одной грани.<br>
+            2) Если секущая плоскость пересекает параллельные грани, линии пересечения параллельны.<br>
+            3) Если в одной грани только одна точка, продлеваем отрезок сечения в соседней грани до пересечения с общим ребром.</p>
+            <div class="theorem-meta"><strong>Опора:</strong> Аксиомы А1–А3 и свойство параллельных плоскостей (ступень 2).</div>
+          </div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 260 175" aria-label="Сечение куба параллельными гранями">
+              <line x1="85" y1="35" x2="85" y2="115" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+              <line x1="85" y1="115" x2="45" y2="145" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+              <line x1="85" y1="115" x2="185" y2="115" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>
+              <polygon points="45,65 145,65 145,145 45,145" fill="none" stroke="#334155" stroke-width="1.5"/>
+              <polyline points="45,65 85,35 185,35 145,65" fill="none" stroke="#334155" stroke-width="1.5"/>
+              <polyline points="185,35 185,115 145,145" fill="none" stroke="#334155" stroke-width="1.5"/>
+              <polygon points="45,95 145,95 185,65 85,65" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/>
+              <circle cx="45" cy="95" r="3" fill="#1e3a8a"/><text x="31" y="99" font-size="11" font-weight="700">M</text>
+              <circle cx="145" cy="95" r="3" fill="#1e3a8a"/><text x="150" y="99" font-size="11" font-weight="700">N</text>
+              <circle cx="185" cy="65" r="3" fill="#1e3a8a"/><text x="190" y="68" font-size="11" font-weight="700">K</text>
+              <circle cx="85" cy="65" r="3" fill="#1e3a8a"/><text x="72" y="62" font-size="11" font-weight="700">P</text>
+            </svg>
+            <div class="diagram-caption">Параллельные грани ⇒ отрезки <em>MN</em> ∥ <em>PK</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="theory-panel" id="step2">
+      <div class="theorem-item">
+        <div class="theorem-grid">
+          <div>
+            <span class="theorem-badge">Теорема 2.1 • Признак параллельности прямой и плоскости</span>
+            <h4>Условие параллельности прямой и плоскости (прямая <em>a</em> ∥ плоскости α)</h4>
+            <p>Если прямая <em>a</em>, не лежащая в плоскости α, параллельна какой-нибудь прямой <em>b</em>, лежащей в плоскости α, то она параллельна плоскости α:</p>
+            <div class="math-block">Если прямая <em>a</em> не лежит в плоскости α, прямая <em>b</em> лежит в α и <em>a</em> ∥ <em>b</em> ⇒ <em>a</em> ∥ α</div>
+            <div class="theorem-meta"><strong>Применение в ЕГЭ:</strong> В пункте «а» часто достаточно найти среднюю линию треугольника/трапеции или сторону параллелограмма, параллельную данной прямой.</div>
+          </div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 260 175" aria-label="Признак параллельности прямой и плоскости">
+              <polygon points="20,138 190,138 235,88 65,88" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.6"/>
+              <text x="35" y="130" font-size="13" font-weight="700" fill="#1e3a8a">α</text>
+              <line x1="65" y1="113" x2="195" y2="113" stroke="#0d9488" stroke-width="2.2"/>
+              <text x="188" y="106" font-size="12" font-weight="700" fill="#0d9488">b</text>
+              <line x1="65" y1="45" x2="195" y2="45" stroke="#b91c1c" stroke-width="2.2"/>
+              <text x="188" y="38" font-size="12" font-weight="700" fill="#b91c1c">a</text>
+              <line x1="85" y1="45" x2="85" y2="113" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line x1="175" y1="45" x2="175" y2="113" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 3"/>
+            </svg>
+            <div class="diagram-caption"><em>a</em> ∥ <em>b</em>, прямая <em>b</em> лежит в α ⇒ <em>a</em> ∥ α</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="theorem-item">
+        <div class="theorem-grid">
+          <div>
+            <span class="theorem-badge">Теорема 2.2 • Следствие о линии пересечения</span>
+            <h4>Прохождение плоскости через прямую, параллельную другой плоскости</h4>
+            <p>Если плоскость β проходит через прямую <em>a</em>, параллельную плоскости α, и пересекает плоскость α по прямой <em>b</em>, то прямые <em>b</em> и <em>a</em> параллельны (<em>b</em> ∥ <em>a</em>).</p>
+            <div class="theorem-meta"><strong>Применение в ЕГЭ:</strong> Помогает быстро строить линию пересечения сечения с гранью, когда плоскость параллельна ребру.</div>
+          </div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 260 175" aria-label="Линия пересечения плоскостей параллельна прямой">
+              <polygon points="18,142 192,142 238,94 64,94" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+              <text x="32" y="134" font-size="13" font-weight="700" fill="#1e3a8a">α</text>
+              <polygon points="62,32 202,32 184,118 44,118" fill="#e6f7f5" stroke="#0d9488" stroke-width="1.5"/>
+              <text x="184" y="47" font-size="13" font-weight="700" fill="#0d9488">β</text>
+              <line x1="65" y1="56" x2="192" y2="56" stroke="#b91c1c" stroke-width="2.2"/>
+              <text x="180" y="50" font-size="12" font-weight="700" fill="#b91c1c">a</text>
+              <line x1="44" y1="118" x2="184" y2="118" stroke="#1e3a8a" stroke-width="2.4"/>
+              <text x="172" y="111" font-size="12" font-weight="700" fill="#1e3a8a">b</text>
+            </svg>
+            <div class="diagram-caption"><em>a</em> ∥ α, <em>a</em> лежит в β, α и β пересекаются по <em>b</em> ⇒ <em>b</em> ∥ <em>a</em></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="theorem-item">
+        <div class="theorem-grid">
+          <div>
+            <span class="theorem-badge">Теорема 2.3 • Признак параллельности плоскостей</span>
+            <h4>Условие параллельности двух плоскостей (α ∥ β)</h4>
+            <p>Если две пересекающиеся прямые <em>a</em><sub>1</sub>, <em>a</em><sub>2</sub> одной плоскости соответственно параллельны двум пересекающимся прямым <em>b</em><sub>1</sub>, <em>b</em><sub>2</sub> другой плоскости, то эти плоскости параллельны.</p>
+            <div class="theorem-meta"><strong>Свойство:</strong> Если две параллельные плоскости пересечены третьей плоскостью, линии их пересечения параллельны.</div>
+          </div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 260 175" aria-label="Признак параллельности плоскостей">
+              <polygon points="30,68 185,68 230,26 75,26" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+              <text x="42" y="61" font-size="12" font-weight="700" fill="#1e3a8a">α</text>
+              <line x1="75" y1="54" x2="180" y2="38" stroke="#b91c1c" stroke-width="1.8"/>
+              <line x1="88" y1="34" x2="168" y2="58" stroke="#0d9488" stroke-width="1.8"/>
+              <polygon points="30,145 185,145 230,103 75,103" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+              <text x="42" y="138" font-size="12" font-weight="700" fill="#0d9488">β</text>
+              <line x1="75" y1="131" x2="180" y2="115" stroke="#b91c1c" stroke-width="1.8"/>
+              <line x1="88" y1="111" x2="168" y2="135" stroke="#0d9488" stroke-width="1.8"/>
+            </svg>
+            <div class="diagram-caption"><em>a</em><sub>1</sub> ∥ <em>b</em><sub>1</sub> и <em>a</em><sub>2</sub> ∥ <em>b</em><sub>2</sub> ⇒ плоскости α ∥ β</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="theory-panel" id="step3">
+      <div class="theorem-item">
+        <div class="theorem-grid">
+          <div>
+            <span class="theorem-badge">Теорема 3.1 • Признак перпендикулярности прямой и плоскости</span>
+            <h4>Условие перпендикулярности прямой и плоскости (прямая <em>a</em> ⊥ плоскости α)</h4>
+            <p>Если прямая перпендикулярна к двум пересекающимся прямым, лежащим в плоскости, то она перпендикулярна к этой плоскости:</p>
+            <div class="math-block">Если <em>a</em> ⊥ <em>b</em>, <em>a</em> ⊥ <em>c</em> (где <em>b</em> и <em>c</em> лежат в α и пересекаются в точке <em>O</em>) ⇒ <em>a</em> ⊥ α</div>
+            <div class="theorem-meta"><strong>Важное следствие:</strong> Если <em>a</em> ⊥ α, то прямая <em>a</em> перпендикулярна любой прямой, лежащей в плоскости α.</div>
+          </div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 260 175" aria-label="Признак перпендикулярности прямой и плоскости">
+              <polygon points="22,142 195,142 238,84 65,84" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+              <text x="36" y="134" font-size="13" font-weight="700" fill="#1e3a8a">α</text>
+              <line x1="65" y1="126" x2="195" y2="98" stroke="#0d9488" stroke-width="1.8"/>
+              <line x1="85" y1="95" x2="175" y2="130" stroke="#0d9488" stroke-width="1.8"/>
+              <text x="193" y="94" font-size="11" font-weight="600" fill="#0d9488">b</text>
+              <text x="176" y="134" font-size="11" font-weight="600" fill="#0d9488">c</text>
+              <line x1="130" y1="22" x2="130" y2="112" stroke="#b91c1c" stroke-width="2.4"/>
+              <line x1="130" y1="112" x2="130" y2="155" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <text x="137" y="34" font-size="13" font-weight="700" fill="#b91c1c">a</text>
+              <polyline points="130,101 141,99 141,110" fill="none" stroke="#b91c1c" stroke-width="1.4"/>
+              <polyline points="130,101 120,105 120,116" fill="none" stroke="#b91c1c" stroke-width="1.4"/>
+            </svg>
+            <div class="diagram-caption"><em>a</em> ⊥ <em>b</em> и <em>a</em> ⊥ <em>c</em> ⇒ <em>a</em> ⊥ α</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="theorem-item">
+        <div class="theorem-grid">
+          <div>
+            <span class="theorem-badge">Теорема 3.2 • Теорема о трёх перпендикулярах (ТТП)</span>
+            <h4>Прямая и обратная ТТП</h4>
+            <p>Прямая <em>a</em>, проведённая в плоскости α через основание наклонной <em>AM</em> перпендикулярно к её проекции <em>HM</em> на эту плоскость, перпендикулярна и к самой наклонной <em>AM</em> (и наоборот):</p>
+            <div class="math-block">Если <em>AH</em> ⊥ α, <em>HM</em> — проекция наклонной <em>AM</em>, <em>a</em> лежит в α, то: <em>a</em> ⊥ <em>HM</em> ⇔ <em>a</em> ⊥ <em>AM</em></div>
+            <div class="theorem-meta"><strong>Применение в ЕГЭ:</strong> Основной инструмент для построения линейного угла двугранного угла и доказательства перпендикулярности скрещивающихся отрезков.</div>
+          </div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 260 175" aria-label="Теорема о трёх перпендикулярах">
+              <polygon points="18,148 195,148 240,86 63,86" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+              <text x="32" y="140" font-size="13" font-weight="700" fill="#1e3a8a">α</text>
+              <line x1="125" y1="142" x2="205" y2="94" stroke="#0d9488" stroke-width="2.2"/>
+              <text x="202" y="90" font-size="12" font-weight="700" fill="#0d9488">a</text>
+              <line x1="85" y1="28" x2="85" y2="112" stroke="#1e3a8a" stroke-width="2.2"/>
+              <text x="72" y="34" font-size="12" font-weight="700" fill="#0f172a">A</text>
+              <text x="71" y="118" font-size="12" font-weight="700" fill="#0f172a">H</text>
+              <line x1="85" y1="112" x2="165" y2="118" stroke="#1e3a8a" stroke-width="2"/>
+              <line x1="85" y1="28" x2="165" y2="118" stroke="#b91c1c" stroke-width="2.2"/>
+              <text x="171" y="123" font-size="12" font-weight="700" fill="#0f172a">M</text>
+              <polyline points="85,101 96,102 96,113" fill="none" stroke="#1e3a8a" stroke-width="1.3"/>
+              <polyline points="155,117 161,110 170,113" fill="none" stroke="#0d9488" stroke-width="1.4"/>
+            </svg>
+            <div class="diagram-caption"><em>AH</em> ⊥ α: прямая <em>a</em> ⊥ <em>HM</em> ⇔ <em>a</em> ⊥ <em>AM</em></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="theorem-item">
+        <div class="theorem-grid">
+          <div>
+            <span class="theorem-badge">Теорема 3.3 • Признак перпендикулярности плоскостей</span>
+            <h4>Условие перпендикулярности двух плоскостей (α ⊥ β)</h4>
+            <p>Если одна из двух плоскостей проходит через прямую, перпендикулярную к другой плоскости, то такие плоскости перпендикулярны:</p>
+            <div class="math-block">Если прямая <em>a</em> лежит в плоскости β и <em>a</em> ⊥ α ⇒ плоскости β ⊥ α</div>
+            <div class="theorem-meta"><strong>Свойство:</strong> Если α ⊥ β и они пересекаются по прямой <em>c</em>, то перпендикуляр, проведённый в плоскости β к прямой <em>c</em>, перпендикулярен плоскости α.</div>
+          </div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 260 175" aria-label="Признак перпендикулярности плоскостей">
+              <polygon points="18,145 198,145 240,95 60,95" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+              <text x="32" y="137" font-size="13" font-weight="700" fill="#1e3a8a">α</text>
+              <polygon points="78,24 188,24 188,120 78,120" fill="#e6f7f5" stroke="#0d9488" stroke-width="1.6"/>
+              <text x="172" y="39" font-size="13" font-weight="700" fill="#0d9488">β</text>
+              <line x1="78" y1="120" x2="188" y2="120" stroke="#334155" stroke-width="2"/>
+              <text x="192" y="123" font-size="11" font-weight="600" fill="#334155">c</text>
+              <line x1="125" y1="36" x2="125" y2="120" stroke="#b91c1c" stroke-width="2.4"/>
+              <text x="131" y="50" font-size="13" font-weight="700" fill="#b91c1c">a</text>
+              <polyline points="125,109 136,109 136,120" fill="none" stroke="#b91c1c" stroke-width="1.4"/>
+            </svg>
+            <div class="diagram-caption">Прямая <em>a</em> лежит в β, <em>a</em> ⊥ α ⇒ β ⊥ α</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="theory-panel" id="step4">
+      <div class="theorem-item">
+        <div class="theorem-grid">
+          <div>
+            <span class="theorem-badge">Определения 4.1 • Углы в пространстве</span>
+            <h4>Три вида углов и правила их построения</h4>
+            <p>1) <strong>Угол между скрещивающимися прямыми</strong> (от 0° до 90°): угол между пересекающимися прямыми, соответственно параллельными данным.<br>
+            2) <strong>Угол между прямой и плоскостью</strong> (от 0° до 90°): угол между прямой и её ортогональной проекцией на эту плоскость.<br>
+            3) <strong>Двугранный угол</strong> (от 0° до 180°): измеряется линейным углом — углом между двумя перпендикулярами, проведёнными в обеих гранях к ребру двугранного угла из одной точки.</p>
+            <div class="theorem-meta"><strong>Применение в ЕГЭ:</strong> Каждый шаг построения линейного угла (точка на ребре и перпендикуляры в обеих гранях) нужно прописать в решении.</div>
+          </div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 260 175" aria-label="Линейный угол двугранного угла">
+              <polygon points="30,145 185,145 225,105 70,105" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+              <polygon points="70,105 225,105 190,32 35,32" fill="#e6f7f5" stroke="#0d9488" stroke-width="1.5"/>
+              <line x1="70" y1="105" x2="225" y2="105" stroke="#1e3a8a" stroke-width="2.4"/>
+              <text x="215" y="99" font-size="11" font-weight="700" fill="#1e3a8a">ребро</text>
+              <circle cx="145" cy="105" r="3.2" fill="#b91c1c"/>
+              <text x="148" y="117" font-size="11" font-weight="700">O</text>
+              <line x1="145" y1="105" x2="115" y2="138" stroke="#b91c1c" stroke-width="2"/>
+              <line x1="145" y1="105" x2="115" y2="48" stroke="#b91c1c" stroke-width="2"/>
+              <path d="M 131 80 A 26 26 0 0 0 131 120" fill="none" stroke="#b91c1c" stroke-width="1.6"/>
+              <text x="113" y="96" font-size="12" font-weight="700" fill="#b91c1c">φ</text>
+            </svg>
+            <div class="diagram-caption">Линейный угол φ: <em>OA</em> ⊥ ребру и <em>OB</em> ⊥ ребру</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="theorem-item">
+        <div class="theorem-grid">
+          <div>
+            <span class="theorem-badge">Определения 4.2 • Расстояния в пространстве</span>
+            <h4>Расстояние от точки до плоскости и между скрещивающимися прямыми</h4>
+            <p>1) <strong>Расстояние от точки <em>M</em> до плоскости α</strong> (обозначается ρ(<em>M</em>, α)) — длина перпендикуляра <em>MH</em>, опущенного из <em>M</em> на α. Если прямая <em>l</em> ∥ α, все её точки равноудалены от α.<br>
+            2) <strong>Расстояние между скрещивающимися прямыми <em>a</em> и <em>b</em></strong> равно: а) длине их общего перпендикуляра; б) расстоянию от точки прямой <em>a</em> до плоскости α, проходящей через <em>b</em> параллельно <em>a</em>; в) расстоянию между параллельными плоскостями, содержащими <em>a</em> и <em>b</em>.</p>
+            <div class="theorem-meta"><strong>Применение в ЕГЭ:</strong> Замена расстояния между скрещивающимися прямыми на расстояние от точки до плоскости позволяет применить метод объёмов.</div>
+          </div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 260 175" aria-label="Расстояние между скрещивающимися прямыми">
+              <polygon points="20,145 195,145 238,92 63,92" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+              <text x="34" y="137" font-size="12" font-weight="700" fill="#1e3a8a">α</text>
+              <line x1="55" y1="128" x2="205" y2="108" stroke="#0d9488" stroke-width="2.2"/>
+              <text x="198" y="103" font-size="12" font-weight="700" fill="#0d9488">b</text>
+              <line x1="65" y1="38" x2="195" y2="38" stroke="#1e3a8a" stroke-width="2.2"/>
+              <text x="190" y="31" font-size="12" font-weight="700" fill="#1e3a8a">a ∥ α</text>
+              <circle cx="125" cy="38" r="3.2" fill="#b91c1c"/>
+              <text x="120" y="29" font-size="11" font-weight="700">M</text>
+              <line x1="125" y1="38" x2="125" y2="112" stroke="#b91c1c" stroke-width="2.2"/>
+              <circle cx="125" cy="112" r="3" fill="#b91c1c"/>
+              <text x="131" y="114" font-size="11" font-weight="700">H</text>
+              <polyline points="125,101 136,101 136,112" fill="none" stroke="#b91c1c" stroke-width="1.3"/>
+            </svg>
+            <div class="diagram-caption"><em>b</em> лежит в α, <em>a</em> ∥ α ⇒ ρ(<em>a</em>, <em>b</em>) = <em>MH</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="theory-panel" id="step5">
+      <div class="theorem-item">
+        <div class="theorem-grid">
+          <div>
+            <span class="theorem-badge">Формулы 5.1 • Координатно-векторный аппарат</span>
+            <h4>Основные расчётные формулы в прямоугольной системе координат</h4>
+            <p>Пусть <span class="vec">a</span> = {<em>x</em><sub>1</sub>; <em>y</em><sub>1</sub>; <em>z</em><sub>1</sub>} и <span class="vec">b</span> = {<em>x</em><sub>2</sub>; <em>y</em><sub>2</sub>; <em>z</em><sub>2</sub>} — направляющие векторы прямых, а <span class="vec">n</span><sub>1</sub>, <span class="vec">n</span><sub>2</sub> — векторы нормали плоскостей <em>Ax + By + Cz + D = 0</em> (где <span class="vec">n</span> = {<em>A</em>; <em>B</em>; <em>C</em>}):<br><br>
+            • <strong>Угол между прямыми:</strong> cos φ = <span class="frac"><span>|<span class="vec">a</span> · <span class="vec">b</span>|</span><span>|<span class="vec">a</span>| · |<span class="vec">b</span>|</span></span><br><br>
+            • <strong>Угол между прямой и плоскостью:</strong> sin φ = <span class="frac"><span>|<span class="vec">a</span> · <span class="vec">n</span>|</span><span>|<span class="vec">a</span>| · |<span class="vec">n</span>|</span></span><br><br>
+            • <strong>Угол между плоскостями:</strong> cos φ = <span class="frac"><span>|<span class="vec">n</span><sub>1</sub> · <span class="vec">n</span><sub>2</sub>|</span><span>|<span class="vec">n</span><sub>1</sub>| · |<span class="vec">n</span><sub>2</sub>|</span></span><br><br>
+            • <strong>Расстояние от точки <em>M</em>(<em>x</em><sub>0</sub>; <em>y</em><sub>0</sub>; <em>z</em><sub>0</sub>) до плоскости:</strong> ρ(<em>M</em>, α) = <span class="frac"><span>|<em>Ax</em><sub>0</sub> + <em>By</em><sub>0</sub> + <em>Cz</em><sub>0</sub> + <em>D</em>|</span><span><span class="sqrt">√<span class="sqrt-rad"><em>A</em><sup>2</sup> + <em>B</em><sup>2</sup> + <em>C</em><sup>2</sup></span></span></span></p>
+          </div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 260 175" aria-label="Прямоугольная система координат и нормаль плоскости">
+              <line x1="75" y1="125" x2="75" y2="20" stroke="#334155" stroke-width="1.8"/>
+              <polygon points="75,16 71,24 79,24" fill="#334155"/>
+              <text x="62" y="25" font-size="12" font-weight="700">z</text>
+              <line x1="75" y1="125" x2="225" y2="125" stroke="#334155" stroke-width="1.8"/>
+              <polygon points="229,125 221,121 221,129" fill="#334155"/>
+              <text x="222" y="117" font-size="12" font-weight="700">y</text>
+              <line x1="75" y1="125" x2="25" y2="162" stroke="#334155" stroke-width="1.8"/>
+              <polygon points="21,165 30,163 25,157" fill="#334155"/>
+              <text x="16" y="155" font-size="12" font-weight="700">x</text>
+              <polygon points="95,108 195,108 215,58 115,58" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+              <text x="195" y="72" font-size="12" font-weight="700" fill="#1e3a8a">α</text>
+              <line x1="152" y1="84" x2="152" y2="30" stroke="#b91c1c" stroke-width="2.3"/>
+              <polygon points="152,25 148,33 156,33" fill="#b91c1c"/>
+              <text x="159" y="38" font-size="12" font-weight="700" fill="#b91c1c">n{A;B;C}</text>
+              <polyline points="152,73 163,73 163,84" fill="none" stroke="#b91c1c" stroke-width="1.3"/>
+            </svg>
+            <div class="diagram-caption">Нормаль <span class="vec">n</span> ⊥ α в системе <em>Oxyz</em></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="theorem-item">
+        <div class="theorem-grid">
+          <div>
+            <span class="theorem-badge">Формулы 5.2 • Метод объёмов и отношение объёмов</span>
+            <h4>Вычисление высоты пирамиды и отношения объёмов тетраэдров</h4>
+            <p>• <strong>Метод объёмов:</strong> Если объём пирамиды <em>MABC</em> выразить через удобное основание и высоту, то высота к грани <em>ABC</em> равна:</p>
+            <div class="math-block"><em>h</em> = ρ(<em>M</em>, <em>ABC</em>) = <span class="frac"><span>3 · <em>V</em><sub>MABC</sub></span><span><em>S</em><sub>△ABC</sub></span></span></div>
+            <p>• <strong>Отношение объёмов тетраэдров с общим трёхгранным углом:</strong> Если лучи <em>SA</em><sub>1</sub>, <em>SB</em><sub>1</sub>, <em>SC</em><sub>1</sub> совпадают с лучами <em>SA</em>, <em>SB</em>, <em>SC</em>, то:</p>
+            <div class="math-block"><span class="frac"><span><em>V</em><sub>SA<sub>1</sub>B<sub>1</sub>C<sub>1</sub></sub></span><span><em>V</em><sub>SABC</sub></span></span> = <span class="frac"><span><em>SA</em><sub>1</sub></span><span><em>SA</em></span></span> · <span class="frac"><span><em>SB</em><sub>1</sub></span><span><em>SB</em></span></span> · <span class="frac"><span><em>SC</em><sub>1</sub></span><span><em>SC</em></span></span></div>
+          </div>
+          <div class="diagram-box">
+            <svg viewBox="0 0 260 175" aria-label="Тетраэдр и метод объёмов">
+              <polygon points="45,140 205,140 165,105" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+              <line x1="45" y1="140" x2="165" y2="105" stroke="#1e3a8a" stroke-width="1.3" stroke-dasharray="4 3"/>
+              <line x1="115" y1="26" x2="45" y2="140" stroke="#1e3a8a" stroke-width="1.7"/>
+              <line x1="115" y1="26" x2="205" y2="140" stroke="#1e3a8a" stroke-width="1.7"/>
+              <line x1="115" y1="26" x2="165" y2="105" stroke="#1e3a8a" stroke-width="1.7"/>
+              <line x1="115" y1="26" x2="132" y2="128" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4 2"/>
+              <circle cx="132" cy="128" r="2.8" fill="#b91c1c"/>
+              <text x="110" y="20" font-size="12" font-weight="700">M</text>
+              <text x="32" y="145" font-size="11" font-weight="700">A</text>
+              <text x="209" y="145" font-size="11" font-weight="700">B</text>
+              <text x="170" y="106" font-size="11" font-weight="700">C</text>
+              <text x="114" y="88" font-size="12" font-weight="700" fill="#b91c1c">h</text>
+            </svg>
+            <div class="diagram-caption"><em>h</em> = ρ(<em>M</em>, <em>ABC</em>) = 3<em>V</em><sub>MABC</sub> / <em>S</em><sub>△ABC</sub></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: METHODS -->
+  <section class="block" id="methods">
+    <div class="section-header">
+      <div>
+        <span class="section-num">Раздел 3 • Методический этап</span>
+        <h2>Методы решения и навигатор выбора подхода</h2>
+        <p class="section-desc">Сравнение трёх стратегий решения задачи и интерактивный подбор метода под конкретное условие.</p>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>1. Классический геометрический</h3>
+        <p style="font-size: 0.93rem; color: var(--text-muted); margin-bottom: 0.75rem;">Опора на аксиомы, признаки параллельности и перпендикулярности, ТТП, подобие треугольников и теорему косинусов.</p>
+        <p style="font-size: 0.9rem;"><strong>Плюсы:</strong> короткие вычисления, удобен для пункта «а» и правильных фигур.<br>
+        <strong>Риски:</strong> потеря баллов при пропуске обоснования угла или перпендикуляра.</p>
+      </div>
+
+      <div class="card">
+        <h3>2. Координатно-векторный</h3>
+        <p style="font-size: 0.93rem; color: var(--text-muted); margin-bottom: 0.75rem;">Введение прямоугольной системы координат, запись координат вершин и вычисления через векторы и нормали.</p>
+        <p style="font-size: 0.9rem;"><strong>Плюсы:</strong> чёткий алгоритм без построения проекций от руки.<br>
+        <strong>Риски:</strong> легко ошибиться в знаке или счёте с корнями.</p>
+      </div>
+
+      <div class="card">
+        <h3>3. Метод объёмов / смешанный</h3>
+        <p style="font-size: 0.93rem; color: var(--text-muted); margin-bottom: 0.75rem;">Пункт «а» решается классически, а расстояние до плоскости или площадь сечения в пункте «б» — через объём вспомогательной пирамиды или формулу <em>S</em><sub>сеч</sub> = <em>S</em><sub>пр</sub> / cos φ.</p>
+        <p style="font-size: 0.9rem;"><strong>Плюсы:</strong> не нужно опускать перпендикуляр на наклонную плоскость.<br>
+        <strong>Риски:</strong> подходит в основном для расстояний и площадей, а не для углов напрямую.</p>
+      </div>
+    </div>
+
+    <div class="selector-box">
+      <h3 style="color: var(--primary); margin-bottom: 0.35rem;">Интерактивный алгоритм выбора метода решения</h3>
+      <p style="font-size: 0.92rem; color: var(--text-muted);">Выберите характеристики задачи — система подскажет подход, шаги решения и типичную ошибку.</p>
+
+      <div class="selector-grid">
+        <div class="selector-field">
+          <label for="selFigure">1. Тип многогранника / тела</label>
+          <select id="selFigure">
+            <option value="ortho">Куб / прямоугольный параллелепипед / прямая призма с прямым углом</option>
+            <option value="regular">Правильная пирамида или правильная шестиугольная призма</option>
+            <option value="arbitrary">Произвольная (наклонная) призма или пирамида</option>
+            <option value="round">Цилиндр / конус / шар</option>
+          </select>
+        </div>
+
+        <div class="selector-field">
+          <label for="selGoal">2. Что требуется найти в пункте «б»?</label>
+          <select id="selGoal">
+            <option value="dist_plane">Расстояние от точки до плоскости / между скрещивающимися прямыми</option>
+            <option value="angle_planes">Угол между плоскостями (двугранный угол)</option>
+            <option value="angle_lines">Угол между прямой и плоскостью / скрещивающимися прямыми</option>
+            <option value="area_vol">Площадь сечения или отношение объёмов</option>
+          </select>
+        </div>
+
+        <div class="selector-field">
+          <label for="selData">3. Особенность числовых данных</label>
+          <select id="selData">
+            <option value="clean">Простые числа, деление рёбер в отношении 1:1 или 1:2</option>
+            <option value="irrational">Сложные корни, нестандартные отношения деления рёбер</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="selector-result" id="selectorResult"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: 12 TASKS -->
+  <section class="block" id="tasks">
+    <div class="section-header">
+      <div>
+        <span class="section-num">Раздел 4 • Сборник задач</span>
+        <h2>Задачник из 12 задач трёх уровней сложности</h2>
+        <p class="section-desc">Выберите уровень сложности — задачи отображаются по уровням. У каждой задачи есть кнопка с решением и правильным рисунком.</p>
+      </div>
+    </div>
+
+    <input type="radio" name="lvl_filter_group" id="lvl-all" class="lvl-radio" checked>
+    <input type="radio" name="lvl_filter_group" id="lvl-1" class="lvl-radio">
+    <input type="radio" name="lvl_filter_group" id="lvl-2" class="lvl-radio">
+    <input type="radio" name="lvl_filter_group" id="lvl-3" class="lvl-radio">
+
+    <div class="filter-bar" id="taskFilters">
+      <label for="lvl-all" class="filter-btn" data-filter="all">Все задачи (12)</label>
+      <label for="lvl-1" class="filter-btn" data-filter="1">Уровень 1: Вход и опорные факты (1–4)</label>
+      <label for="lvl-2" class="filter-btn" data-filter="2">Уровень 2: Типовые конфигурации (5–8)</label>
+      <label for="lvl-3" class="filter-btn" data-filter="3">Уровень 3: Формат ЕГЭ (9–12)</label>
+    </div>
+
+    <div id="problemsContainer"></div>
+  </section>
+
+  <!-- SECTION 5: EXAM BLANK -->
+  <section class="block" id="blank">
+    <div class="section-header">
+      <div>
+        <span class="section-num">Раздел 5 • Оформление по критериям ФИПИ</span>
+        <h2>Эталонный образец записи на бланке ответов № 2</h2>
+        <p class="section-desc">Разбор задачи уровня ЕГЭ с отметками шагов, которые проверяют эксперты.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Условие эталонной задачи:</strong> В правильной четырёхугольной пирамиде <em>SABCD</em> сторона основания <em>AB</em> = 6, высота <em>SO</em> = 4. Точка <em>M</em> — середина ребра <em>SC</em>.<br>
+      а) Докажите, что прямая <em>SA</em> параллельна плоскости <em>MBD</em>.<br>
+      б) Найдите расстояние от точки <em>A</em> до плоскости <em>MBD</em>.
+    </div>
+
+    <div class="blank-sheet">
+      <div class="blank-inner">
+        <p style="font-weight: 700; color: var(--primary); margin-bottom: 0.75rem;">ЗАДАНИЕ № 14 (образец чистовой записи)</p>
+
+        <p style="margin-bottom: 0.65rem;"><strong>а) Доказательство.</strong><br>
+        1. Пусть <em>O</em> — точка пересечения диагоналей <em>AC</em> и <em>BD</em> квадрата <em>ABCD</em>. Диагонали квадрата точкой пересечения делятся пополам, поэтому <em>AO</em> = <em>OC</em>. <span class="expert-marker">Обоснована середина отрезка</span></p>
+
+        <p style="margin-bottom: 0.65rem;">2. В треугольнике <em>SAC</em> точка <em>M</em> — середина <em>SC</em>, точка <em>O</em> — середина <em>AC</em>. Значит, <em>OM</em> — средняя линия △<em>SAC</em>, откуда <em>OM</em> ∥ <em>SA</em>. <span class="expert-marker">Указан треугольник SAC</span></p>
+
+        <p style="margin-bottom: 1rem;">3. Прямая <em>SA</em> не лежит в плоскости <em>MBD</em> (точка <em>S</em> не принадлежит плоскости <em>MBD</em>), при этом отрезок <em>OM</em> лежит в плоскости <em>MBD</em> (так как точка <em>O</em> лежит на диагонали <em>BD</em>, а <em>BD</em> лежит в <em>MBD</em>, и <em>M</em> лежит в <em>MBD</em>) и <em>SA</em> ∥ <em>OM</em>. По признаку параллельности прямой и плоскости прямая <em>SA</em> параллельна плоскости <em>MBD</em>. <span class="expert-marker">+1 балл (пункт «а»)</span></p>
+
+        <p style="margin-bottom: 0.65rem;"><strong>б) Решение (метод объёмов).</strong><br>
+        1. Так как <em>O</em> — середина <em>AC</em> и точка <em>O</em> лежит в плоскости <em>MBD</em>, точки <em>A</em> и <em>C</em> равноудалены от плоскости <em>MBD</em>: ρ(<em>A</em>, <em>MBD</em>) = ρ(<em>C</em>, <em>MBD</em>). <span class="expert-marker">Переход от A к точке C</span></p>
+
+        <p style="margin-bottom: 0.65rem;">2. Высота пирамиды равна <em>SO</em> = 4 (<em>SO</em> ⊥ <em>ABCD</em>). Так как <em>M</em> — середина <em>SC</em>, расстояние от точки <em>M</em> до плоскости основания равно <em>h</em><sub>M</sub> = <span class="frac"><span>1</span><span>2</span></span> · <em>SO</em> = 2. <span class="expert-marker">Найдена высота h<sub>M</sub></span></p>
+
+        <p style="margin-bottom: 0.65rem;">3. Площадь прямоугольного треугольника <em>BCD</em>: <em>S</em><sub>△BCD</sub> = <span class="frac"><span>1</span><span>2</span></span> · 6 · 6 = 18. Объём пирамиды <em>MBCD</em>:</p>
+        <div class="math-block"><em>V</em><sub>MBCD</sub> = <span class="frac"><span>1</span><span>3</span></span> · <em>S</em><sub>△BCD</sub> · <em>h</em><sub>M</sub> = <span class="frac"><span>1</span><span>3</span></span> · 18 · 2 = 12</div>
+
+        <p style="margin-bottom: 0.65rem;">4. В квадрате <em>ABCD</em>: <em>BD</em> = 6√2, <em>OC</em> = 3√2. В прямоугольном △<em>SOC</em>: <em>SC</em> = √(4<sup>2</sup> + (3√2)<sup>2</sup>) = √34. Средняя линия <em>OM</em> = <span class="frac"><span>1</span><span>2</span></span> · <em>SC</em> = <span class="frac"><span>√34</span><span>2</span></span>. Так как <em>MB</em> = <em>MD</em>, медиана <em>MO</em> равнобедренного △<em>MBD</em> является высотой (<em>MO</em> ⊥ <em>BD</em>). <span class="expert-marker">Доказан прямой угол MO ⊥ BD</span></p>
+
+        <p style="margin-bottom: 0.65rem;">5. Площадь <em>S</em><sub>△MBD</sub> = <span class="frac"><span>1</span><span>2</span></span> · 6√2 · <span class="frac"><span>√34</span><span>2</span></span> = 3√17. Из равенства объёмов <em>V</em><sub>CMBD</sub> = <span class="frac"><span>1</span><span>3</span></span> · <em>S</em><sub>△MBD</sub> · ρ(<em>C</em>, <em>MBD</em>) = 12 получаем:</p>
+        <div class="math-block">ρ(<em>A</em>, <em>MBD</em>) = ρ(<em>C</em>, <em>MBD</em>) = <span class="frac"><span>3 · 12</span><span>3√17</span></span> = <span class="frac"><span>12</span><span>√17</span></span> = <span class="frac"><span>12√17</span><span>17</span></span></div>
+        <p><strong>Ответ: б) <span class="frac"><span>12√17</span><span>17</span></span>. [+2 балла]</strong></p>
+      </div>
+    </div>
+
+    <div class="callout danger" style="margin-top: 1.25rem;">
+      <strong>Стоп-фразы, из-за которых снижают баллы:</strong><br>
+      • <em>«По рисунку видно, что угол прямой»</em> — нужна ссылка на ТТП, теорему Пифагора или свойство равнобедренного треугольника.<br>
+      • <em>«Опустим перпендикуляр на одну прямую в плоскости — это и есть расстояние до плоскости»</em> — перпендикуляр к одной прямой ещё не перпендикулярен всей плоскости.<br>
+      • <em>«Введём систему координат по рёбрам»</em> без проверки, что рёбра попарно перпендикулярны.
+    </div>
+  </section>
+
+  <!-- SECTION 6: CHECKLIST -->
+  <section class="block" id="checklist">
+    <div class="section-header">
+      <div>
+        <span class="section-num">Раздел 6 • Контрольно-оценочный инструмент</span>
+        <h2>Карточка самопроверки готовности к задаче № 14 / № 15</h2>
+        <p class="section-desc">Отмечайте знакомые навыки — страница посчитает процент готовности и подскажет темы для повторения.</p>
+      </div>
+    </div>
+
+    <div class="progress-header">
+      <div>
+        <strong style="font-size: 1.15rem; color: var(--primary);">Индекс готовности: <span id="progressPercent">0%</span></strong>
+        <span style="color: var(--text-muted); margin-left: 0.5rem;">(<span id="progressCount">0</span> из 16 навыков)</span>
+      </div>
+      <div id="scoreForecast" style="font-weight: 600; color: var(--accent);">Прогноз на ЕГЭ: 0 из 3 баллов</div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="grid-2" id="checklistGrid"></div>
+
+    <div class="callout warn" id="weakTopicsBox" style="margin-top: 1.25rem;">
+      <strong>Темы, требующие первоочередного повторения:</strong>
+      <div id="weakTopicsList" style="margin-top: 0.45rem;"></div>
+    </div>
+  </section>
+
+  <footer>
+    Методический веб-портал по стереометрии ЕГЭ (№ 14 / № 15) • 2027–2028 уч. гг.<br>
+    Выполнено ученицей 10 А класса школы МАОУ ЛИТ Бурцевой Александрой.
+  </footer>
+
+</div>
+
+<script>
+(function() {
+  function initPage() {
+    var problems = [
+      {
+        id: 1, level: 1, levelName: 'Уровень 1 • Опорные факты',
+        title: 'Параллельность ребра куба плоскости диагонального сечения',
+        statement: 'В кубе <em>ABCDA</em><sub>1</sub><em>B</em><sub>1</sub><em>C</em><sub>1</sub><em>D</em><sub>1</sub> точки <em>M</em> и <em>N</em> — середины рёбер <em>AB</em> и <em>BC</em> соответственно. а) Докажите, что прямая <em>MN</em> параллельна плоскости <em>A</em><sub>1</sub><em>C</em><sub>1</sub><em>CA</em>. б) Найдите угол между прямыми <em>MN</em> и <em>A</em><sub>1</sub><em>D</em>, если ребро куба равно 2.',
+        hint: 'В пункте «а» рассмотрите треугольник <em>ABC</em>. В пункте «б» замените <em>MN</em> на параллельную прямую <em>AC</em>.',
+        figureSvg: '<svg viewBox="0 0 280 185" aria-label="Куб с отрезком MN и диагональю AC">' +
+          '<line x1="90" y1="36" x2="90" y2="118" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+          '<line x1="90" y1="118" x2="48" y2="150" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+          '<line x1="90" y1="118" x2="192" y2="118" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+          '<polygon points="48,68 150,68 150,150 48,150" fill="none" stroke="#334155" stroke-width="1.5"/>' +
+          '<polyline points="48,68 90,36 192,36 150,68" fill="none" stroke="#334155" stroke-width="1.5"/>' +
+          '<polyline points="192,36 192,118 150,150" fill="none" stroke="#334155" stroke-width="1.5"/>' +
+          '<line x1="48" y1="150" x2="192" y2="118" stroke="#1e3a8a" stroke-width="1.7" stroke-dasharray="4 2"/>' +
+          '<line x1="48" y1="68" x2="192" y2="118" stroke="#0d9488" stroke-width="1.8"/>' +
+          '<line x1="99" y1="150" x2="171" y2="134" stroke="#b91c1c" stroke-width="2.4"/>' +
+          '<circle cx="99" cy="150" r="3.2" fill="#b91c1c"/><text x="93" y="164" font-size="11" font-weight="700">M</text>' +
+          '<circle cx="171" cy="134" r="3.2" fill="#b91c1c"/><text x="175" y="139" font-size="11" font-weight="700">N</text>' +
+          '<text x="34" y="156" font-size="11" font-weight="700">A</text><text x="148" y="164" font-size="11" font-weight="700">B</text>' +
+          '<text x="196" y="122" font-size="11" font-weight="700">C</text><text x="77" y="116" font-size="11" font-weight="700">D</text>' +
+          '<text x="33" y="65" font-size="11" font-weight="700">A₁</text><text x="196" y="34" font-size="11" font-weight="700">C₁</text>' +
+          '</svg>',
+        figureCaption: 'В кубе MN — средняя линия △ABC (MN ∥ AC); угол между MN и A₁D равен ∠DA₁C = 60°',
+        steps: [
+          {
+            text: '<strong>Пункт «а»:</strong> В △<em>ABC</em> отрезок <em>MN</em> — средняя линия, значит, <em>MN</em> ∥ <em>AC</em>. Так как прямая <em>AC</em> лежит в плоскости <em>A</em><sub>1</sub><em>C</em><sub>1</sub><em>CA</em>, а <em>MN</em> не лежит в ней, по признаку параллельности прямой и плоскости <em>MN</em> ∥ (<em>A</em><sub>1</sub><em>C</em><sub>1</sub><em>CA</em>).',
+            why: 'Чтобы доказать параллельность прямой и плоскости, находим в этой плоскости прямую <em>AC</em>, параллельную <em>MN</em>.'
+          },
+          {
+            text: '<strong>Пункт «б»:</strong> Так как <em>MN</em> ∥ <em>AC</em>, угол между скрещивающимися прямыми <em>MN</em> и <em>A</em><sub>1</sub><em>D</em> равен углу между <em>AC</em> и <em>A</em><sub>1</sub><em>D</em>. В кубе <em>AC</em> = <em>A</em><sub>1</sub><em>D</em> = <em>A</em><sub>1</sub><em>C</em> = 2√2, поэтому △<em>A</em><sub>1</sub><em>DC</em> равносторонний и ∠<em>DA</em><sub>1</sub><em>C</em> = 60°.',
+            why: 'Перенос параллельной прямой позволяет измерить угол между пересекающимися отрезками в равностороннем треугольнике.'
+          }
+        ],
+        answer: 'б) 60°'
+      },
+      {
+        id: 2, level: 1, levelName: 'Уровень 1 • Опорные факты',
+        title: 'Применение теоремы о трёх перпендикулярах в прямоугольном параллелепипеде',
+        statement: 'В прямоугольном параллелепипеде <em>ABCDA</em><sub>1</sub><em>B</em><sub>1</sub><em>C</em><sub>1</sub><em>D</em><sub>1</sub> известно, что <em>AB</em> = 3, <em>AD</em> = 4, <em>AA</em><sub>1</sub> = 5. а) Докажите, что <em>AB</em> ⊥ <em>B</em><sub>1</sub><em>C</em>. б) Найдите расстояние от вершины <em>B</em><sub>1</sub> до прямой <em>AC</em>.',
+        hint: 'Опустите перпендикуляр <em>BH</em> на <em>AC</em> в основании и примените ТТП к наклонной <em>B</em><sub>1</sub><em>H</em>.',
+        figureSvg: '<svg viewBox="0 0 280 185" aria-label="Прямоугольный параллелепипед и перпендикуляр B1H к AC">' +
+          '<line x1="92" y1="36" x2="92" y2="118" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+          '<line x1="92" y1="118" x2="48" y2="152" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+          '<line x1="92" y1="118" x2="198" y2="118" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+          '<polygon points="48,66 154,66 154,152 48,152" fill="none" stroke="#334155" stroke-width="1.5"/>' +
+          '<polyline points="48,66 92,36 198,36 154,66" fill="none" stroke="#334155" stroke-width="1.5"/>' +
+          '<polyline points="198,36 198,118 154,152" fill="none" stroke="#334155" stroke-width="1.5"/>' +
+          '<line x1="48" y1="152" x2="198" y2="118" stroke="#1e3a8a" stroke-width="1.8" stroke-dasharray="4 2"/>' +
+          '<line x1="154" y1="152" x2="132" y2="133" stroke="#0d9488" stroke-width="2" stroke-dasharray="3 2"/>' +
+          '<line x1="154" y1="66" x2="132" y2="133" stroke="#b91c1c" stroke-width="2.3"/>' +
+          '<circle cx="132" cy="133" r="3" fill="#b91c1c"/><text x="124" y="128" font-size="11" font-weight="700">H</text>' +
+          '<text x="34" y="158" font-size="11" font-weight="700">A</text><text x="152" y="166" font-size="11" font-weight="700">B</text>' +
+          '<text x="202" y="122" font-size="11" font-weight="700">C</text><text x="158" y="64" font-size="11" font-weight="700" fill="#b91c1c">B₁</text>' +
+          '</svg>',
+        figureCaption: 'BH ⊥ AC в основании ⇒ по ТТП B₁H ⊥ AC (искомое расстояние)',
+        steps: [
+          {
+            text: '<strong>Пункт «а»:</strong> Ребро <em>BB</em><sub>1</sub> ⊥ (<em>ABCD</em>), поэтому <em>BC</em> — проекция наклонной <em>B</em><sub>1</sub><em>C</em> на плоскость (<em>ABCD</em>). В прямоугольнике <em>ABCD</em> имеем <em>AB</em> ⊥ <em>BC</em>. По ТТП <em>AB</em> ⊥ <em>B</em><sub>1</sub><em>C</em>.',
+            why: 'Через проекцию <em>BC</em> удобно проверять перпендикулярность в плоскости основания.'
+          },
+          {
+            text: '<strong>Пункт «б»:</strong> Проведём в △<em>ABC</em> высоту <em>BH</em> ⊥ <em>AC</em>. По ТТП <em>B</em><sub>1</sub><em>H</em> ⊥ <em>AC</em>, поэтому <em>B</em><sub>1</sub><em>H</em> — искомое расстояние. Находим <em>AC</em> = 5, <em>BH</em> = (3 · 4) / 5 = 2,4, тогда <em>B</em><sub>1</sub><em>H</em> = √(5<sup>2</sup> + 2,4<sup>2</sup>) = √30,76 = √769 / 5.',
+            why: 'Сначала строим перпендикуляр в плоскости проекции, а затем по ТТП получаем перпендикуляр к наклонной.'
+          }
+        ],
+        answer: 'б) √769 / 5'
+      },
+      {
+        id: 3, level: 1, levelName: 'Уровень 1 • Опорные факты',
+        title: 'Сечение призмы и нахождение его площади',
+        statement: 'В правильной треугольной призме <em>ABCA</em><sub>1</sub><em>B</em><sub>1</sub><em>C</em><sub>1</sub> все рёбра равны 4. Точки <em>M</em> и <em>K</em> — середины рёбер <em>AB</em> и <em>BC</em>. а) Постройте сечение плоскостью <em>MKA</em><sub>1</sub> и докажите, что это трапеция. б) Найдите площадь этого сечения.',
+        hint: 'Параллельные основания призмы пересекаются секущей плоскостью по параллельным прямым.',
+        figureSvg: '<svg viewBox="0 0 280 185" aria-label="Треугольная призма и сечение A1MKC1">' +
+          '<polygon points="110,32 55,142 165,142" fill="none" stroke="#334155" stroke-width="1.5"/>' +
+          '<polygon points="110,32 175,46 225,132 165,142" fill="none" stroke="#334155" stroke-width="1.5"/>' +
+          '<line x1="55" y1="142" x2="225" y2="132" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+          '<line x1="110" y1="32" x2="225" y2="132" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+          '<polygon points="110,32 82,142 195,134 175,46" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/>' +
+          '<circle cx="82" cy="142" r="3" fill="#1e3a8a"/><text x="74" y="156" font-size="11" font-weight="700">M</text>' +
+          '<circle cx="195" cy="134" r="3" fill="#1e3a8a"/><text x="199" y="138" font-size="11" font-weight="700">K</text>' +
+          '<text x="98" y="25" font-size="11" font-weight="700">A₁</text><text x="177" y="42" font-size="11" font-weight="700">C₁</text>' +
+          '<text x="41" y="148" font-size="11" font-weight="700">A</text><text x="163" y="156" font-size="11" font-weight="700">B</text><text x="230" y="136" font-size="11" font-weight="700">C</text>' +
+          '</svg>',
+        figureCaption: 'Сечение A₁MKC₁ — равнобедренная трапеция с основаниями MK = 2 и A₁C₁ = 4',
+        steps: [
+          {
+            text: '<strong>Пункт «а»:</strong> <em>MK</em> — средняя линия △<em>ABC</em>, значит, <em>MK</em> ∥ <em>AC</em> и <em>MK</em> = 2. Плоскости оснований параллельны, поэтому секущая плоскость пересекает верхнее основание по прямой, проходящей через <em>A</em><sub>1</sub> параллельно <em>MK</em> — это ребро <em>A</em><sub>1</sub><em>C</em><sub>1</sub>. Четырёхугольник <em>A</em><sub>1</sub><em>MKC</em><sub>1</sub> — трапеция, так как <em>MK</em> ∥ <em>A</em><sub>1</sub><em>C</em><sub>1</sub> и <em>MK</em> ≠ <em>A</em><sub>1</sub><em>C</em><sub>1</sub>.',
+            why: 'Свойство параллельных плоскостей строго обосновывает выход сечения на ребро верхнего основания.'
+          },
+          {
+            text: '<strong>Пункт «б»:</strong> Из прямоугольных треугольников <em>A</em><sub>1</sub><em>AM</em> и <em>C</em><sub>1</sub><em>CK</em> находим боковые стороны <em>A</em><sub>1</sub><em>M</em> = <em>C</em><sub>1</sub><em>K</em> = √(4<sup>2</sup> + 2<sup>2</sup>) = 2√5. Высота равнобедренной трапеции: <em>h</em> = √((2√5)<sup>2</sup> − 1<sup>2</sup>) = √19. Площадь: <em>S</em> = ((2 + 4) / 2) · √19 = 3√19.',
+            why: 'Равенство боковых сторон доказывает, что трапеция равнобедренная, и позволяет легко найти её высоту.'
+          }
+        ],
+        answer: 'б) 3√19'
+      },
+      {
+        id: 4, level: 1, levelName: 'Уровень 1 • Опорные факты',
+        title: 'Угол между прямой и плоскостью в правильной пирамиде',
+        statement: 'В правильной четырёхугольной пирамиде <em>SABCD</em> сторона основания равна 6√2, а боковое ребро равно 10. а) Докажите, что плоскости (<em>SAC</em>) ⊥ (<em>SBD</em>). б) Найдите угол между прямой <em>SA</em> и плоскостью основания <em>ABCD</em>.',
+        hint: 'Вспомните свойства диагоналей квадрата и высоты правильной пирамиды.',
+        figureSvg: '<svg viewBox="0 0 280 185" aria-label="Правильная четырёхугольная пирамида SABCD">' +
+          '<polygon points="50,136 155,152 232,126 128,112" fill="#eff6ff" stroke="#334155" stroke-width="1.5"/>' +
+          '<line x1="50" y1="136" x2="232" y2="126" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+          '<line x1="155" y1="152" x2="128" y2="112" stroke="#1e3a8a" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+          '<line x1="141" y1="30" x2="141" y2="132" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4 2"/>' +
+          '<line x1="141" y1="30" x2="50" y2="136" stroke="#1e3a8a" stroke-width="1.8"/>' +
+          '<line x1="141" y1="30" x2="155" y2="152" stroke="#334155" stroke-width="1.6"/>' +
+          '<line x1="141" y1="30" x2="232" y2="126" stroke="#334155" stroke-width="1.6"/>' +
+          '<line x1="141" y1="30" x2="128" y2="112" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="3 3"/>' +
+          '<circle cx="141" cy="132" r="2.8" fill="#b91c1c"/><text x="145" y="129" font-size="11" font-weight="700">O</text>' +
+          '<text x="136" y="23" font-size="12" font-weight="700">S</text>' +
+          '<text x="36" y="142" font-size="11" font-weight="700">A</text><text x="155" y="166" font-size="11" font-weight="700">B</text>' +
+          '<text x="236" y="130" font-size="11" font-weight="700">C</text><text x="116" y="110" font-size="11" font-weight="700">D</text>' +
+          '</svg>',
+        figureCaption: 'SO ⊥ (ABCD), AO — проекция SA ⇒ угол между SA и (ABCD) равен ∠SAO',
+        steps: [
+          {
+            text: '<strong>Пункт «а»:</strong> Пусть <em>O</em> — центр квадрата <em>ABCD</em>, тогда <em>SO</em> ⊥ (<em>ABCD</em>), значит, <em>SO</em> ⊥ <em>AC</em>. Также <em>BD</em> ⊥ <em>AC</em>. Прямая <em>AC</em> перпендикулярна двум пересекающимся прямым <em>SO</em> и <em>BD</em> плоскости <em>SBD</em>, значит, <em>AC</em> ⊥ (<em>SBD</em>) и (<em>SAC</em>) ⊥ (<em>SBD</em>).',
+            why: 'Перпендикулярность плоскостей доказывается через прямую <em>AC</em>, перпендикулярную другой плоскости.'
+          },
+          {
+            text: '<strong>Пункт «б»:</strong> Так как <em>SO</em> ⊥ (<em>ABCD</em>), отрезок <em>AO</em> — проекция <em>SA</em> на плоскость основания, поэтому искомый угол — ∠<em>SAO</em>. Находим <em>AC</em> = 12, <em>AO</em> = 6, откуда cos ∠<em>SAO</em> = 6 / 10 = 0,6 и ∠<em>SAO</em> = arccos 0,6.',
+            why: 'Определение угла между прямой и плоскостью требует указать проекцию наклонной на эту плоскость.'
+          }
+        ],
+        answer: 'б) arccos 0,6'
+      },
+      {
+        id: 5, level: 2, levelName: 'Уровень 2 • Типовые конфигурации',
+        title: 'Двугранный угол при ребре основания пирамиды',
+        statement: 'В правильной треугольной пирамиде <em>SABC</em> сторона основания <em>AB</em> = 6, высота <em>SO</em> = 2√3. а) Докажите, что <em>SA</em> ⊥ <em>BC</em>. б) Найдите угол между плоскостью <em>SBC</em> и плоскостью основания <em>ABC</em>.',
+        hint: 'Проведите апофему <em>SM</em> к стороне <em>BC</em> и соедините точку <em>O</em> с <em>M</em>.',
+        figureSvg: '<svg viewBox="0 0 280 185" aria-label="Правильная треугольная пирамида SABC и линейный угол SMO">' +
+          '<polygon points="52,142 155,154 228,128" fill="#eff6ff" stroke="#334155" stroke-width="1.5"/>' +
+          '<line x1="52" y1="142" x2="191" y2="141" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="3 2"/>' +
+          '<line x1="145" y1="28" x2="52" y2="142" stroke="#1e3a8a" stroke-width="1.6"/>' +
+          '<line x1="145" y1="28" x2="155" y2="154" stroke="#334155" stroke-width="1.6"/>' +
+          '<line x1="145" y1="28" x2="228" y2="128" stroke="#334155" stroke-width="1.6"/>' +
+          '<line x1="145" y1="28" x2="145" y2="132" stroke="#1e3a8a" stroke-width="1.7" stroke-dasharray="4 2"/>' +
+          '<line x1="145" y1="28" x2="191" y2="141" stroke="#b91c1c" stroke-width="2.2"/>' +
+          '<line x1="145" y1="132" x2="191" y2="141" stroke="#b91c1c" stroke-width="1.8" stroke-dasharray="3 2"/>' +
+          '<circle cx="191" cy="141" r="3" fill="#b91c1c"/><text x="195" y="153" font-size="11" font-weight="700">M</text>' +
+          '<circle cx="145" cy="132" r="2.8" fill="#1e3a8a"/><text x="133" y="129" font-size="11" font-weight="700">O</text>' +
+          '<text x="140" y="21" font-size="12" font-weight="700">S</text>' +
+          '<text x="38" y="148" font-size="11" font-weight="700">A</text><text x="150" y="168" font-size="11" font-weight="700">B</text><text x="232" y="132" font-size="11" font-weight="700">C</text>' +
+          '</svg>',
+        figureCaption: 'SM ⊥ BC и OM ⊥ BC ⇒ ∠SMO — линейный угол двугранного угла при ребре BC',
+        steps: [
+          {
+            text: '<strong>Пункт «а»:</strong> Пусть <em>M</em> — середина <em>BC</em>. В равностороннем △<em>ABC</em> медиана <em>AM</em> является высотой (<em>AM</em> ⊥ <em>BC</em>). Так как <em>SO</em> ⊥ (<em>ABC</em>), по ТТП <em>BC</em> ⊥ <em>SA</em>.',
+            why: 'ТТП связывает перпендикулярность в основании с перпендикулярностью в пространстве.'
+          },
+          {
+            text: '<strong>Пункт «б»:</strong> В равнобедренном △<em>SBC</em> имеем <em>SM</em> ⊥ <em>BC</em>, и в △<em>ABC</em> имеем <em>AM</em> ⊥ <em>BC</em>, значит, ∠<em>SMA</em> — линейный угол двугранного угла при ребре <em>BC</em>. Находим <em>AM</em> = 3√3, <em>OM</em> = <em>AM</em> / 3 = √3, tg ∠<em>SMO</em> = (2√3) / √3 = 2, то есть ∠<em>SMO</em> = arctg 2.',
+            why: 'Оба перпендикуляра к ребру <em>BC</em> проведены из одной точки <em>M</em> в разных гранях — это линейный угол по определению.'
+          }
+        ],
+        answer: 'б) arctg 2'
+      },
+      {
+        id: 6, level: 2, levelName: 'Уровень 2 • Типовые конфигурации',
+        title: 'Расстояние между скрещивающимися прямыми в кубе',
+        statement: 'В единичном кубе <em>ABCDA</em><sub>1</sub><em>B</em><sub>1</sub><em>C</em><sub>1</sub><em>D</em><sub>1</sub>: а) докажите, что <em>BD</em><sub>1</sub> ⊥ (<em>ACB</em><sub>1</sub>); б) найдите расстояние между скрещивающимися прямыми <em>BD</em><sub>1</sub> и <em>AC</em>.',
+        hint: 'Примените ТТП на двух соседних гранях куба.',
+        figureSvg: '<svg viewBox="0 0 280 185" aria-label="Куб с диагональю BD1 и треугольником ACB1">' +
+          '<line x1="92" y1="36" x2="92" y2="118" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+          '<line x1="92" y1="118" x2="48" y2="152" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+          '<line x1="92" y1="118" x2="196" y2="118" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+          '<polygon points="48,66 152,66 152,152 48,152" fill="none" stroke="#334155" stroke-width="1.5"/>' +
+          '<polyline points="48,66 92,36 196,36 152,66" fill="none" stroke="#334155" stroke-width="1.5"/>' +
+          '<polyline points="196,36 196,118 152,152" fill="none" stroke="#334155" stroke-width="1.5"/>' +
+          '<polygon points="48,152 196,118 152,66" fill="#dbeafe" fill-opacity="0.7" stroke="#0d9488" stroke-width="1.8"/>' +
+          '<line x1="152" y1="152" x2="92" y2="36" stroke="#b91c1c" stroke-width="2.3"/>' +
+          '<circle cx="132" cy="113" r="3" fill="#b91c1c"/><text x="137" y="114" font-size="11" font-weight="700" fill="#b91c1c">K</text>' +
+          '<text x="34" y="158" font-size="11" font-weight="700">A</text><text x="150" y="166" font-size="11" font-weight="700">B</text>' +
+          '<text x="200" y="122" font-size="11" font-weight="700">C</text><text x="77" y="32" font-size="11" font-weight="700">D₁</text><text x="155" y="63" font-size="11" font-weight="700">B₁</text>' +
+          '</svg>',
+        figureCaption: 'BD₁ ⊥ (ACB₁) в точке K; расстояние от K до AC в △ACB₁ равно √6 / 6',
+        steps: [
+          {
+            text: '<strong>Пункт «а»:</strong> Проекция <em>BD</em><sub>1</sub> на (<em>ABCD</em>) — диагональ <em>BD</em> ⊥ <em>AC</em>, по ТТП <em>AC</em> ⊥ <em>BD</em><sub>1</sub>. Проекция <em>BD</em><sub>1</sub> на (<em>ABB</em><sub>1</sub><em>A</em><sub>1</sub>) — отрезок <em>BA</em><sub>1</sub> ⊥ <em>AB</em><sub>1</sub>, по ТТП <em>AB</em><sub>1</sub> ⊥ <em>BD</em><sub>1</sub>. Значит, <em>BD</em><sub>1</sub> ⊥ (<em>ACB</em><sub>1</sub>).',
+            why: 'Перпендикулярность к двум пересекающимся прямым плоскости доказывает перпендикулярность всей плоскости.'
+          },
+          {
+            text: '<strong>Пункт «б»:</strong> Пусть <em>K</em> — точка пересечения <em>BD</em><sub>1</sub> и (<em>ACB</em><sub>1</sub>). Опустим в плоскости (<em>ACB</em><sub>1</sub>) перпендикуляр <em>KH</em> ⊥ <em>AC</em>; так как <em>BD</em><sub>1</sub> ⊥ (<em>ACB</em><sub>1</sub>), то <em>KH</em> ⊥ <em>BD</em><sub>1</sub>. В равностороннем △<em>ACB</em><sub>1</sub> со стороной √2 точка <em>K</em> — центр, поэтому <em>KH</em> = <em>r</em> = (√2 · √3) / 6 = √6 / 6.',
+            why: 'Общий перпендикуляр удобно строить в плоскости, перпендикулярной одной из скрещивающихся прямых.'
+          }
+        ],
+        answer: 'б) √6 / 6'
+      },
+      {
+        id: 7, level: 2, levelName: 'Уровень 2 • Типовые конфигурации',
+        title: 'Расстояние от точки до плоскости методом объёмов',
+        statement: 'В прямоугольном параллелепипеде <em>ABCDA</em><sub>1</sub><em>B</em><sub>1</sub><em>C</em><sub>1</sub><em>D</em><sub>1</sub> рёбра <em>AB</em> = 3, <em>AD</em> = 4, <em>AA</em><sub>1</sub> = 12. а) Докажите, что треугольник <em>AB</em><sub>1</sub><em>D</em><sub>1</sub> остроугольный. б) Найдите расстояние от точки <em>A</em><sub>1</sub> до плоскости <em>AB</em><sub>1</sub><em>D</em><sub>1</sub>.',
+        hint: 'В пункте «б» выразите объём тетраэдра <em>AA</em><sub>1</sub><em>B</em><sub>1</sub><em>D</em><sub>1</sub> двумя способами.',
+        figureSvg: '<svg viewBox="0 0 280 185" aria-label="Прямоугольный параллелепипед и тетраэдр AA1B1D1">' +
+          '<line x1="92" y1="36" x2="92" y2="118" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+          '<line x1="92" y1="118" x2="48" y2="152" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+          '<line x1="92" y1="118" x2="196" y2="118" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+          '<polygon points="48,66 152,66 152,152 48,152" fill="none" stroke="#334155" stroke-width="1.5"/>' +
+          '<polyline points="48,66 92,36 196,36 152,66" fill="none" stroke="#334155" stroke-width="1.5"/>' +
+          '<polyline points="196,36 196,118 152,152" fill="none" stroke="#334155" stroke-width="1.5"/>' +
+          '<polygon points="48,152 152,66 196,36" fill="#dbeafe" fill-opacity="0.7" stroke="#1e3a8a" stroke-width="1.8"/>' +
+          '<line x1="48" y1="66" x2="196" y2="36" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="3 2"/>' +
+          '<text x="34" y="158" font-size="11" font-weight="700">A</text><text x="33" y="63" font-size="11" font-weight="700">A₁</text>' +
+          '<text x="155" y="63" font-size="11" font-weight="700">B₁</text><text x="200" y="34" font-size="11" font-weight="700">D₁</text>' +
+          '</svg>',
+        figureCaption: 'Тетраэдр AA₁B₁D₁: объём V = 24 через высоту AA₁ = 12 и через основание △AB₁D₁',
+        steps: [
+          {
+            text: '<strong>Пункт «а»:</strong> <em>AB</em><sub>1</sub><sup>2</sup> = 153, <em>AD</em><sub>1</sub><sup>2</sup> = 160, <em>B</em><sub>1</sub><em>D</em><sub>1</sub><sup>2</sup> = 25. Так как 153 + 25 = 178 > 160, треугольник остроугольный.',
+            why: 'Сравнение квадрата наибольшей стороны с суммой квадратов двух других проверяет вид угла по следствию из теоремы косинусов.'
+          },
+          {
+            text: '<strong>Пункт «б»:</strong> Объём тетраэдра <em>V</em> = (1/3) · ((1/2) · 3 · 4) · 12 = 24. Находим cos ∠<em>AB</em><sub>1</sub><em>D</em><sub>1</sub> = 3 / (5√17), sin ∠<em>AB</em><sub>1</sub><em>D</em><sub>1</sub> = (4√26) / (5√17), <em>S</em><sub>△AB1D1</sub> = 6√26. Тогда <em>h</em> = (3 · 24) / (6√26) = 12 / √26 = (6√26) / 13.',
+            why: 'Метод объёмов позволяет найти высоту к наклонной грани без построения самого перпендикуляра.'
+          }
+        ],
+        answer: 'б) (6√26) / 13'
+      },
+      {
+        id: 8, level: 2, levelName: 'Уровень 2 • Типовые конфигурации',
+        title: 'Правильная шестиугольная призма: параллельность и угол между плоскостями',
+        statement: 'В правильной шестиугольной призме <em>ABCDEFA</em><sub>1</sub><em>B</em><sub>1</sub><em>C</em><sub>1</sub><em>D</em><sub>1</sub><em>E</em><sub>1</sub><em>F</em><sub>1</sub> все рёбра равны 1. а) Докажите, что (<em>AB</em><sub>1</sub><em>D</em><sub>1</sub>) ∥ <em>BC</em><sub>1</sub>. б) Найдите угол между плоскостями <em>AB</em><sub>1</sub><em>D</em><sub>1</sub> и <em>ABC</em>.',
+        hint: 'В пункте «б» воспользуйтесь формулой площади ортогональной проекции.',
+        figureSvg: '<svg viewBox="0 0 280 185" aria-label="Правильная шестиугольная призма и сечение AB1D1">' +
+          '<polygon points="62,135 95,152 155,152 188,135 155,118 95,118" fill="#f8fafc" stroke="#334155" stroke-width="1.4"/>' +
+          '<polygon points="62,48 95,65 155,65 188,48 155,31 95,31" fill="none" stroke="#334155" stroke-width="1.4"/>' +
+          '<line x1="62" y1="48" x2="62" y2="135" stroke="#334155" stroke-width="1.4"/>' +
+          '<line x1="95" y1="65" x2="95" y2="152" stroke="#334155" stroke-width="1.4"/>' +
+          '<line x1="155" y1="65" x2="155" y2="152" stroke="#334155" stroke-width="1.4"/>' +
+          '<line x1="188" y1="48" x2="188" y2="135" stroke="#334155" stroke-width="1.4"/>' +
+          '<polygon points="62,135 155,65 188,48" fill="#dbeafe" fill-opacity="0.75" stroke="#1e3a8a" stroke-width="1.8"/>' +
+          '<line x1="95" y1="152" x2="188" y2="48" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="3 2"/>' +
+          '<text x="48" y="140" font-size="10" font-weight="700">A</text><text x="91" y="164" font-size="10" font-weight="700">B</text>' +
+          '<text x="158" y="63" font-size="10" font-weight="700">B₁</text><text x="192" y="46" font-size="10" font-weight="700">D₁</text>' +
+          '</svg>',
+        figureCaption: 'Проекция △AB₁D₁ на плоскость основания (ABC) — треугольник ABD',
+        steps: [
+          {
+            text: '<strong>Пункт «а»:</strong> В правильном шестиугольнике <em>AB</em> ∥ <em>D</em><sub>1</sub><em>C</em><sub>1</sub> и <em>AB</em> = <em>D</em><sub>1</sub><em>C</em><sub>1</sub> = 1, поэтому <em>ABC</em><sub>1</sub><em>D</em><sub>1</sub> — параллелограмм и <em>BC</em><sub>1</sub> ∥ <em>AD</em><sub>1</sub>. Так как <em>AD</em><sub>1</sub> лежит в плоскости <em>AB</em><sub>1</sub><em>D</em><sub>1</sub>, получаем <em>BC</em><sub>1</sub> ∥ (<em>AB</em><sub>1</sub><em>D</em><sub>1</sub>).',
+            why: 'Равенство и параллельность противоположных сторон доказывают, что четырёхугольник — параллелограмм.'
+          },
+          {
+            text: '<strong>Пункт «б»:</strong> Проекция △<em>AB</em><sub>1</sub><em>D</em><sub>1</sub> на (<em>ABC</em>) — это △<em>ABD</em> с площадью <em>S</em><sub>△ABD</sub> = √3 / 2. Стороны △<em>AB</em><sub>1</sub><em>D</em><sub>1</sub>: <em>AB</em><sub>1</sub> = √2, <em>B</em><sub>1</sub><em>D</em><sub>1</sub> = √3, <em>AD</em><sub>1</sub> = √5, треугольник прямоугольный, <em>S</em><sub>△AB1D1</sub> = √6 / 2. Тогда cos φ = (√3 / 2) / (√6 / 2) = 1 / √2, φ = 45°.',
+            why: 'Формула <em>S</em><sub>пр</sub> = <em>S</em> · cos φ удобна, когда легко найти обе площади.'
+          }
+        ],
+        answer: 'б) 45°'
+      },
+      {
+        id: 9, level: 3, levelName: 'Уровень 3 • Формат ЕГЭ',
+        title: 'Отношение объёмов частей пирамиды',
+        statement: 'В правильной треугольной пирамиде <em>SABC</em> сторона основания <em>AB</em> = 6, боковое ребро <em>SA</em> = 5. На рёбрах <em>AB</em> и <em>BC</em> взяты точки <em>M</em> и <em>N</em> так, что <em>AM</em> : <em>MB</em> = 1 : 2, <em>CN</em> : <em>NB</em> = 1 : 2. Плоскость α проходит через <em>M</em>, <em>N</em> и середину <em>K</em> ребра <em>SB</em>. а) Докажите, что <em>AC</em> ∥ α. б) Найдите отношение объёмов частей пирамиды.',
+        hint: 'Рассмотрите тетраэдр <em>BKMN</em> с вершиной <em>B</em>.',
+        figureSvg: '<svg viewBox="0 0 280 185" aria-label="Пирамида SABC и сечение KMN">' +
+          '<polygon points="50,142 154,154 228,128" fill="#eff6ff" stroke="#334155" stroke-width="1.5"/>' +
+          '<line x1="145" y1="28" x2="50" y2="142" stroke="#334155" stroke-width="1.6"/>' +
+          '<line x1="145" y1="28" x2="154" y2="154" stroke="#334155" stroke-width="1.6"/>' +
+          '<line x1="145" y1="28" x2="228" y2="128" stroke="#334155" stroke-width="1.6"/>' +
+          '<polygon points="150,91 120,150 203,137" fill="#fae8ff" fill-opacity="0.8" stroke="#86198f" stroke-width="1.8"/>' +
+          '<circle cx="150" cy="91" r="3" fill="#86198f"/><text x="155" y="91" font-size="11" font-weight="700" fill="#86198f">K</text>' +
+          '<circle cx="120" cy="150" r="3" fill="#86198f"/><text x="114" y="164" font-size="11" font-weight="700" fill="#86198f">M</text>' +
+          '<circle cx="203" cy="137" r="3" fill="#86198f"/><text x="206" y="146" font-size="11" font-weight="700" fill="#86198f">N</text>' +
+          '<text x="140" y="21" font-size="12" font-weight="700">S</text>' +
+          '<text x="36" y="148" font-size="11" font-weight="700">A</text><text x="152" y="168" font-size="11" font-weight="700">B</text><text x="232" y="132" font-size="11" font-weight="700">C</text>' +
+          '</svg>',
+        figureCaption: 'Тетраэдр BKMN отсекает долю объёма (1/2)·(2/3)·(2/3) = 2/9 от всей пирамиды',
+        steps: [
+          {
+            text: '<strong>Пункт «а»:</strong> <em>BM</em> / <em>BA</em> = <em>BN</em> / <em>BC</em> = 2/3 при общем угле <em>B</em>, значит, △<em>MBN</em> ~ △<em>ABC</em> и <em>MN</em> ∥ <em>AC</em>. Так как <em>MN</em> лежит в плоскости α, получаем <em>AC</em> ∥ α.',
+            why: 'Подобие треугольников с общим углом доказывает параллельность отрезка стороне.'
+          },
+          {
+            text: '<strong>Пункт «б»:</strong> Сечение — треугольник <em>KMN</em>. Отношение объёмов тетраэдров с общим трёхгранным углом при вершине <em>B</em>: <em>V</em><sub>BKMN</sub> / <em>V</em><sub>BASC</sub> = (1/2) · (2/3) · (2/3) = 2/9. Оставшаяся часть составляет 7/9, отношение объёмов частей равно 2 : 7.',
+            why: 'Формула отношения объёмов тетраэдров с общим трёхгранным углом решает задачу без нахождения высот.'
+          }
+        ],
+        answer: 'б) 2 : 7'
+      },
+      {
+        id: 10, level: 3, levelName: 'Уровень 3 • Формат ЕГЭ',
+        title: 'Координатный метод в прямоугольном параллелепипеде',
+        statement: 'В прямоугольном параллелепипеде <em>ABCDA</em><sub>1</sub><em>B</em><sub>1</sub><em>C</em><sub>1</sub><em>D</em><sub>1</sub> рёбра <em>AB</em> = 4, <em>AD</em> = 6, <em>AA</em><sub>1</sub> = 4. Точка <em>E</em> лежит на <em>AA</em><sub>1</sub> (<em>AE</em> : <em>EA</em><sub>1</sub> = 1 : 3), точка <em>F</em> — середина <em>BC</em>. а) Найдите точку пересечения плоскости <em>EFD</em><sub>1</sub> с ребром <em>CC</em><sub>1</sub>. б) Найдите угол между плоскостью <em>EFD</em><sub>1</sub> и плоскостью (<em>AA</em><sub>1</sub><em>B</em><sub>1</sub>).',
+        hint: 'Используйте параллельность противоположных боковых граней.',
+        figureSvg: '<svg viewBox="0 0 280 185" aria-label="Прямоугольный параллелепипед с точками E, F, D1 и системой координат">' +
+          '<line x1="92" y1="36" x2="92" y2="118" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+          '<line x1="92" y1="118" x2="48" y2="152" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+          '<line x1="92" y1="118" x2="196" y2="118" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+          '<polygon points="48,66 152,66 152,152 48,152" fill="none" stroke="#334155" stroke-width="1.5"/>' +
+          '<polyline points="48,66 92,36 196,36 152,66" fill="none" stroke="#334155" stroke-width="1.5"/>' +
+          '<polyline points="196,36 196,118 152,152" fill="none" stroke="#334155" stroke-width="1.5"/>' +
+          '<polygon points="48,130 174,135 196,36 196,77" fill="#dbeafe" fill-opacity="0.75" stroke="#1e3a8a" stroke-width="1.8"/>' +
+          '<circle cx="48" cy="130" r="3" fill="#b91c1c"/><text x="34" y="133" font-size="11" font-weight="700" fill="#b91c1c">E</text>' +
+          '<circle cx="174" cy="135" r="3" fill="#b91c1c"/><text x="176" y="148" font-size="11" font-weight="700" fill="#b91c1c">F</text>' +
+          '<circle cx="196" cy="77" r="3" fill="#0d9488"/><text x="201" y="80" font-size="11" font-weight="700" fill="#0d9488">K</text>' +
+          '<text x="34" y="158" font-size="11" font-weight="700">A</text><text x="200" y="34" font-size="11" font-weight="700">D₁</text>' +
+          '</svg>',
+        figureCaption: 'FK ∥ ED₁ в параллельных боковых гранях; угол ищется через нормали плоскостей',
+        steps: [
+          {
+            text: '<strong>Пункт «а»:</strong> Параллельные грани (<em>AA</em><sub>1</sub><em>D</em><sub>1</sub><em>D</em>) и (<em>BB</em><sub>1</sub><em>C</em><sub>1</sub><em>C</em>) пересекаются плоскостью <em>EFD</em><sub>1</sub> по параллельным прямым <em>FK</em> ∥ <em>ED</em><sub>1</sub>. Из подобия треугольников в этих гранях находим положение точки <em>K</em> на ребре <em>CC</em><sub>1</sub>.',
+            why: 'Секущая плоскость пересекает параллельные грани по параллельным прямым.'
+          },
+          {
+            text: '<strong>Пункт «б»:</strong> В системе координат с началом в <em>A</em> и осями вдоль <em>AB</em>, <em>AD</em>, <em>AA</em><sub>1</sub> нормаль к (<em>AA</em><sub>1</sub><em>B</em><sub>1</sub>) равна <span class="vec">n</span><sub>1</sub> = {0; 1; 0}, а нормаль к плоскости <em>EFD</em><sub>1</sub> (для <em>E</em>(0;0;1), <em>F</em>(4;3;0), <em>D</em><sub>1</sub>(0;6;4)) равна <span class="vec">n</span><sub>2</sub> = {−5; 4; −8}. Тогда cos φ = 4 / √105, φ = arccos(4 / √105).',
+            why: 'Координатный метод позволяет найти угол между плоскостями по их векторам нормали.'
+          }
+        ],
+        answer: 'б) arccos(4 / √105)'
+      },
+      {
+        id: 11, level: 3, levelName: 'Уровень 3 • Формат ЕГЭ',
+        title: 'Цилиндр: перпендикулярность и расстояние между скрещивающимися прямыми',
+        statement: 'Отрезки <em>AB</em> и <em>CD</em> — диаметры нижнего и верхнего оснований цилиндра, <em>AB</em> ⊥ <em>CD</em>, радиус равен 5, высота равна 12. а) Исследуйте угол между плоскостями <em>ABC</em> и <em>ABD</em>. б) Найдите расстояние между прямыми <em>AC</em> и <em>BD</em>.',
+        hint: 'В пункте «б» удобно ввести систему координат с началом в центре нижнего основания.',
+        figureSvg: '<svg viewBox="0 0 280 185" aria-label="Цилиндр с диаметрами AB в нижнем и CD в верхнем основании">' +
+          '<ellipse cx="140" cy="40" rx="68" ry="18" fill="#eff6ff" stroke="#334155" stroke-width="1.5"/>' +
+          '<ellipse cx="140" cy="148" rx="68" ry="18" fill="#eff6ff" stroke="#334155" stroke-width="1.5"/>' +
+          '<line x1="72" y1="40" x2="72" y2="148" stroke="#334155" stroke-width="1.5"/>' +
+          '<line x1="208" y1="40" x2="208" y2="148" stroke="#334155" stroke-width="1.5"/>' +
+          '<line x1="72" y1="148" x2="208" y2="148" stroke="#1e3a8a" stroke-width="2"/>' +
+          '<line x1="140" y1="22" x2="140" y2="58" stroke="#0d9488" stroke-width="2"/>' +
+          '<line x1="72" y1="148" x2="140" y2="58" stroke="#b91c1c" stroke-width="1.8"/>' +
+          '<line x1="208" y1="148" x2="140" y2="22" stroke="#b91c1c" stroke-width="1.8"/>' +
+          '<text x="60" y="152" font-size="11" font-weight="700">A</text><text x="213" y="152" font-size="11" font-weight="700">B</text>' +
+          '<text x="135" y="16" font-size="11" font-weight="700">C</text><text x="135" y="71" font-size="11" font-weight="700">D</text>' +
+          '</svg>',
+        figureCaption: 'Отрезки AB (внизу) и CD (вверху) — взаимно перпендикулярные диаметры цилиндра',
+        steps: [
+          {
+            text: '<strong>Пункт «а»:</strong> В осевом сечении <em>CDD</em><sub>1</sub><em>C</em><sub>1</sub>, перпендикулярном <em>AB</em>, отрезки <em>OC</em> и <em>OD</em> лежат в плоскостях <em>ABC</em> и <em>ABD</em> соответственно; при высоте <em>h</em> = 5 угол ∠<em>COD</em> = 90° и плоскости перпендикулярны, а при <em>h</em> = 12 имеем cos ∠<em>COD</em> = 119 / 169.',
+            why: 'Перпендикулярность плоскостей зависит от величины линейного угла в сечении, перпендикулярном общему ребру.'
+          },
+          {
+            text: '<strong>Пункт «б»:</strong> В координатах с началом в центре нижнего основания: <em>A</em>(−5;0;0), <em>B</em>(5;0;0), <em>C</em>(0;−5;12), <em>D</em>(0;5;12). Расстояние между скрещивающимися прямыми <em>AC</em> и <em>BD</em> равно 5√2.',
+            why: 'Координаты в цилиндре удобно задавать от центра основания и оси цилиндра.'
+          }
+        ],
+        answer: 'б) 5√2'
+      },
+      {
+        id: 12, level: 3, levelName: 'Уровень 3 • Формат ЕГЭ',
+        title: 'Пирамида: сечение и расстояние от вершины до плоскости',
+        statement: 'В правильной четырёхугольной пирамиде <em>SABCD</em> все рёбра равны 4. Точка <em>M</em> — середина <em>SB</em>, точка <em>N</em> на <em>SC</em> делит ребро в отношении <em>SN</em> : <em>NC</em> = 1 : 3. а) Найдите отношение, в котором плоскость <em>AMN</em> делит ребро <em>SD</em>. б) Найдите расстояние от точки <em>S</em> до плоскости <em>AMN</em>.',
+        hint: 'В пункте «б» удобно задать координаты с началом в центре квадрата <em>ABCD</em>.',
+        figureSvg: '<svg viewBox="0 0 280 185" aria-label="Пирамида SABCD с точками M на SB, N на SC и K на SD">' +
+          '<polygon points="50,136 155,152 232,126 128,112" fill="#eff6ff" stroke="#334155" stroke-width="1.5"/>' +
+          '<line x1="141" y1="28" x2="50" y2="136" stroke="#334155" stroke-width="1.6"/>' +
+          '<line x1="141" y1="28" x2="155" y2="152" stroke="#334155" stroke-width="1.6"/>' +
+          '<line x1="141" y1="28" x2="232" y2="126" stroke="#334155" stroke-width="1.6"/>' +
+          '<line x1="141" y1="28" x2="128" y2="112" stroke="#334155" stroke-width="1.5"/>' +
+          '<polygon points="50,136 148,90 164,53 134,73" fill="#fae8ff" fill-opacity="0.8" stroke="#86198f" stroke-width="1.8"/>' +
+          '<circle cx="148" cy="90" r="3" fill="#86198f"/><text x="153" y="92" font-size="11" font-weight="700" fill="#86198f">M</text>' +
+          '<circle cx="164" cy="53" r="3" fill="#86198f"/><text x="169" y="54" font-size="11" font-weight="700" fill="#86198f">N</text>' +
+          '<circle cx="134" cy="73" r="3" fill="#0d9488"/><text x="121" y="72" font-size="11" font-weight="700" fill="#0d9488">K</text>' +
+          '<text x="136" y="21" font-size="12" font-weight="700">S</text>' +
+          '<text x="36" y="142" font-size="11" font-weight="700">A</text><text x="155" y="166" font-size="11" font-weight="700">B</text>' +
+          '<text x="236" y="130" font-size="11" font-weight="700">C</text><text x="116" y="116" font-size="11" font-weight="700">D</text>' +
+          '</svg>',
+        figureCaption: 'Сечение AMKN в пирамиде SABCD; расстояние от S до (AMN) равно (4√70) / 35',
+        steps: [
+          {
+            text: '<strong>Пункт «а»:</strong> Точка пересечения <em>AN</em> и <em>SO</em> лежит в плоскости <em>SAC</em>, а прямая через неё и <em>M</em> пересекает <em>SD</em> в некоторой точке <em>K</em>. По свойствам сечений диагональных плоскостей находим положение точки <em>K</em> на <em>SD</em>.',
+            why: 'Общие точки секущей плоскости и диагональных сечений помогают найти точку на четвёртом ребре.'
+          },
+          {
+            text: '<strong>Пункт «б»:</strong> В системе координат с началом в центре <em>O</em> основания: <em>O</em>(0;0;0), <em>A</em>(0;−2√2;0), <em>B</em>(2√2;0;0), <em>C</em>(0;2√2;0), <em>S</em>(0;0;2√2). Составляем уравнение плоскости <em>AMN</em>: <em>x</em> − 3<em>y</em> + 5<em>z</em> − 6√2 = 0, откуда ρ(<em>S</em>, <em>AMN</em>) = (4√2) / √35 = (4√70) / 35.',
+            why: 'Начало координат в центре правильного четырёхугольника упрощает координаты вершин.'
+          }
+        ],
+        answer: 'б) (4√70) / 35'
+      }
+    ];
+
+    var problemsContainer = document.getElementById('problemsContainer');
+    if (problemsContainer) {
+      problemsContainer.innerHTML = problems.map(function(p) {
+        return '<div class="problem-card" data-level="' + p.level + '">' +
+          '<div class="problem-top">' +
+            '<div>' +
+              '<span class="lvl-tag lvl-' + p.level + '">' + p.levelName + '</span>' +
+              '<strong style="margin-left: 0.6rem; font-size: 1.05rem;">Задача № ' + p.id + '. ' + p.title + '</strong>' +
+            '</div>' +
+          '</div>' +
+          '<p style="margin-bottom: 0.5rem;">' + p.statement + '</p>' +
+          '<div class="problem-actions">' +
+            '<button type="button" class="btn-sm" data-toggle-target="hint-' + p.id + '">Подсказка</button>' +
+            '<button type="button" class="btn-sm accent" data-toggle-target="fig-' + p.id + '">Показать / скрыть рисунок</button>' +
+            '<button type="button" class="btn-sm primary" data-toggle-target="sol-' + p.id + '">Показать / скрыть решение</button>' +
+          '</div>' +
+          '<div class="collapsible-box" id="hint-' + p.id + '"><strong>Подсказка:</strong> ' + p.hint + '</div>' +
+          '<div class="collapsible-box" id="fig-' + p.id + '">' +
+            '<div class="problem-figure-box">' +
+              p.figureSvg +
+              '<div class="diagram-caption">' + p.figureCaption + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="collapsible-box" id="sol-' + p.id + '">' +
+            '<p style="font-weight: 700; color: var(--primary); margin-bottom: 0.75rem;">Пошаговый разбор:</p>' +
+            p.steps.map(function(st, idx) {
+              return '<div style="margin-bottom: 0.65rem;">' +
+                '<div><strong>Шаг ' + (idx + 1) + '.</strong> ' + st.text + '</div>' +
+                '<div class="why-note"><strong>Почему делаем так:</strong> ' + st.why + '</div>' +
+              '</div>';
+            }).join('') +
+            '<div style="font-weight: 700; color: var(--accent); margin-top: 0.5rem;">Ответ: ' + p.answer + '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    document.addEventListener('click', function(e) {
+      var btn = e.target.closest('[data-toggle-target]');
+      if (btn) {
+        var targetId = btn.getAttribute('data-toggle-target');
+        var box = document.getElementById(targetId);
+        if (box) box.classList.toggle('open');
+      }
+      var filterLabel = e.target.closest('#taskFilters label[data-filter]');
+      if (filterLabel) {
+        var lvl = filterLabel.getAttribute('data-filter');
+        var radio = document.getElementById(lvl === 'all' ? 'lvl-all' : 'lvl-' + lvl);
+        if (radio) radio.checked = true;
+      }
+    });
+
+    // Навигация по разделам: плавный скролл с учётом высоты шапки
+    document.querySelectorAll('nav.nav-links a[href^="#"], a.brand[href^="#"]').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        var id = this.getAttribute('href').slice(1);
+        var target = document.getElementById(id);
+        if (target) {
+          e.preventDefault();
+          var header = document.querySelector('header.topbar');
+          var offset = (header ? header.offsetHeight : 76) + 14;
+          var y = target.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - offset;
+          window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Выбор метода
+    var selFigure = document.getElementById('selFigure');
+    var selGoal = document.getElementById('selGoal');
+    var selData = document.getElementById('selData');
+    var selectorResult = document.getElementById('selectorResult');
+
+    function updateMethodRecommendation() {
+      if (!selFigure || !selGoal || !selData || !selectorResult) return;
+      var fig = selFigure.value;
+      var goal = selGoal.value;
+      var data = selData.value;
+      var method = '';
+      var steps = [];
+      var warning = '';
+
+      if (fig === 'round') {
+        method = 'Классический геометрический (осевые и плоскостные сечения)';
+        steps = [
+          'Постройте осевое сечение тела вращения или плоскость, перпендикулярную оси.',
+          'Сведите задачу к планиметрии (прямоугольные треугольники, касательные, хорды).',
+          'Примените теорему Пифагора или тригонометрические соотношения.'
+        ];
+        warning = 'Координатный метод для цилиндра и конуса с наклонными сечениями обычно неудобен.';
+      } else if (goal === 'dist_plane' && fig !== 'arbitrary') {
+        method = data === 'clean'
+          ? 'Смешанный подход: пункт «а» — классика, пункт «б» — метод объёмов'
+          : 'Координатно-векторный метод (расстояние от точки до плоскости)';
+        steps = data === 'clean' ? [
+          'В пункте «а» используйте признак параллельности или ТТП.',
+          'В пункте «б» выделите тетраэдр, одна из граней которого лежит в нужной плоскости.',
+          'Найдите объём через удобное основание и высоту, затем выразите расстояние по формуле: <em>h</em> = 3<em>V</em> / <em>S</em><sub>грани</sub>.'
+        ] : [
+          'Введите прямоугольную систему координат с началом в вершине прямого угла.',
+          'Найдите координаты трёх точек плоскости и составьте уравнение <em>Ax + By + Cz + D = 0</em>.',
+          'Примените формулу расстояния от точки до плоскости: ρ(<em>M</em>, α) = |<em>Ax</em><sub>0</sub> + <em>By</em><sub>0</sub> + <em>Cz</em><sub>0</sub> + <em>D</em>| / √(<em>A</em><sup>2</sup> + <em>B</em><sup>2</sup> + <em>C</em><sup>2</sup>).'
+        ];
+        warning = 'Если плоскость задана через скрещивающуюся прямую, сначала замените расстояние между прямыми на расстояние от точки до параллельной плоскости.';
+      } else if ((fig === 'ortho' || fig === 'regular') && (data === 'irrational' || goal === 'angle_planes')) {
+        method = data === 'clean' && goal === 'angle_planes'
+          ? 'Классический (линейный угол через ТТП) или координатный (через нормали)'
+          : 'Координатно-векторный метод';
+        steps = [
+          'Выберите начало координат в вершине с тремя взаимно перпендикулярными направлениями (для правильной пирамиды — центр основания <em>O</em>).',
+          'Обязательно напишите в решении, почему оси <em>Ox</em>, <em>Oy</em>, <em>Oz</em> перпендикулярны.',
+          'Найдите векторы нормали плоскостей или направляющие векторы прямых и вычислите угол через скалярное произведение.'
+        ];
+        warning = 'В правильной треугольной призме рёбра основания образуют угол 60°, а не 90° — не берите их за оси <em>Ox</em> и <em>Oy</em>.';
+      } else if (fig === 'arbitrary') {
+        method = goal === 'area_vol'
+          ? 'Метод отношения объёмов и площадей проекций'
+          : 'Классический геометрический (дополнительные построения и подобие)';
+        steps = [
+          'В наклонной призме или произвольной пирамиде координаты часто дают громоздкие вычисления.',
+          'Используйте отношение объёмов тетраэдров с общим трёхгранным углом.',
+          'Для углов и расстояний стройте проекции с опорой на перпендикулярные плоскости.'
+        ];
+        warning = 'Не применяйте формулы прямоугольных координат к косоугольным осям.';
+      } else {
+        method = 'Классический геометрический метод';
+        steps = [
+          'Пункт «а»: найдите среднюю линию, параллелограмм или примените теорему о трёх перпендикулярах.',
+          'Пункт «б»: постройте искомый угол или перпендикуляр по определению и обоснуйте его.',
+          'Вычислите величину из треугольника по теореме Пифагора или теореме косинусов.'
+        ];
+        warning = 'Каждый шаг построения угла или перпендикуляра сопровождайте ссылкой на теорему или признак.';
+      }
+
+      selectorResult.innerHTML =
+        '<div style="font-size: 0.82rem; font-weight: 700; text-transform: uppercase; color: var(--accent); margin-bottom: 0.3rem;">Рекомендуемая стратегия</div>' +
+        '<h4 style="font-size: 1.15rem; color: var(--primary); margin-bottom: 0.65rem;">' + method + '</h4>' +
+        '<ol style="padding-left: 1.25rem; margin-bottom: 0.85rem; font-size: 0.94rem;">' +
+        steps.map(function(s) { return '<li style="margin-bottom: 0.35rem;">' + s + '</li>'; }).join('') +
+        '</ol>' +
+        '<div style="background: var(--amber-light); border-left: 3px solid var(--amber); padding: 0.65rem 0.9rem; border-radius: 6px; font-size: 0.88rem;">' +
+        '<strong>Контроль риска:</strong> ' + warning + '</div>';
+    }
+
+    if (selFigure && selGoal && selData) {
+      selFigure.addEventListener('change', updateMethodRecommendation);
+      selGoal.addEventListener('change', updateMethodRecommendation);
+      selData.addEventListener('change', updateMethodRecommendation);
+      updateMethodRecommendation();
+    }
+
+    // Чек-лист самопроверки
+    var checklistGroups = [
+      {
+        title: 'Блок А. Аксиомы, сечения и параллельность',
+        items: [
+          { text: 'Умею строить сечение многогранника', topic: 'Ступень 1: Построение сечений' },
+          { text: 'Применяю признак параллельности прямой и плоскости', topic: 'Ступень 2: Параллельность прямой и плоскости' },
+          { text: 'Использую свойство параллельных плоскостей', topic: 'Ступень 2: Параллельные плоскости' },
+          { text: 'Применяю подобие и теорему Менелая для отношений отрезков', topic: 'Задачи № 9 и № 12: Отношения отрезков' }
+        ]
+      },
+      {
+        title: 'Блок Б. Перпендикулярность, углы и расстояния',
+        items: [
+          { text: 'Доказываю перпендикулярность прямой и плоскости', topic: 'Ступень 3: Перпендикулярность прямой и плоскости' },
+          { text: 'Применяю прямую и обратную теорему о трёх перпендикулярах', topic: 'Ступень 3: ТТП' },
+          { text: 'Строю и обосновываю линейный угол двугранного угла', topic: 'Ступень 4: Линейный угол' },
+          { text: 'Нахожу расстояние между скрещивающимися прямыми', topic: 'Ступень 4: Скрещивающиеся прямые' }
+        ]
+      },
+      {
+        title: 'Блок В. Координаты, векторы и объёмы',
+        items: [
+          { text: 'Выбираю прямоугольную систему координат и обосновываю оси', topic: 'Ступень 5: Система координат' },
+          { text: 'Составляю уравнение плоскости по трём точкам', topic: 'Ступень 5: Уравнение плоскости' },
+          { text: 'Применяю формулы углов через векторы и нормали', topic: 'Ступень 5: Углы в координатах' },
+          { text: 'Применяю метод объёмов и отношение объёмов тетраэдров', topic: 'Ступень 5: Объёмы' }
+        ]
+      },
+      {
+        title: 'Блок Г. Оформление на бланке № 2',
+        items: [
+          { text: 'Обосновываю каждый шаг вместо ссылки «по рисунку видно»', topic: 'Раздел 5: Обоснование шагов' },
+          { text: 'Умею заменять точку при нахождении расстояния до плоскости', topic: 'Раздел 5: Перенос точки' },
+          { text: 'Сверяюсь с актуальными критериями ФИПИ', topic: 'Раздел 1: Требования ФИПИ' },
+          { text: 'Быстро выбираю подходящий метод под задачу', topic: 'Раздел 3: Выбор метода' }
+        ]
+      }
+    ];
+
+    var checklistGrid = document.getElementById('checklistGrid');
+    if (checklistGrid) {
+      checklistGrid.innerHTML = checklistGroups.map(function(g) {
+        return '<div class="check-group">' +
+          '<h3 style="font-size: 1.02rem; color: var(--primary); margin-bottom: 0.65rem;">' + g.title + '</h3>' +
+          g.items.map(function(it) {
+            return '<label class="check-item">' +
+              '<input type="checkbox" class="skill-cb" data-topic="' + it.topic + '">' +
+              '<span style="font-size: 0.92rem;">' + it.text + '</span>' +
+            '</label>';
+          }).join('') +
+        '</div>';
+      }).join('');
+    }
+
+    var checkboxes = document.querySelectorAll('.skill-cb');
+    var progressPercent = document.getElementById('progressPercent');
+    var progressCount = document.getElementById('progressCount');
+    var progressFill = document.getElementById('progressFill');
+    var scoreForecast = document.getElementById('scoreForecast');
+    var weakTopicsBox = document.getElementById('weakTopicsBox');
+
+    function updateChecklist() {
+      var total = checkboxes.length;
+      if (!total) return;
+      var checked = 0;
+      var weakTopics = [];
+      checkboxes.forEach(function(cb) {
+        if (cb.checked) checked++;
+        else weakTopics.push(cb.getAttribute('data-topic'));
+      });
+      var pct = Math.round((checked / total) * 100);
+      if (progressPercent) progressPercent.textContent = pct + '%';
+      if (progressCount) progressCount.textContent = checked;
+      if (progressFill) progressFill.style.width = pct + '%';
+
+      var forecast = '0 из 3 баллов (нужна базовая проработка)';
+      if (pct >= 88) forecast = '3 из 3 баллов (высокая готовность к ЕГЭ)';
+      else if (pct >= 56) forecast = '2 из 3 баллов (уверенный пункт «а» и вычисления)';
+      else if (pct >= 30) forecast = '1 из 3 баллов (уровень решения пункта «а»)';
+      if (scoreForecast) scoreForecast.textContent = 'Прогноз на ЕГЭ: ' + forecast;
+
+      if (weakTopicsBox) {
+        if (weakTopics.length === 0) {
+          weakTopicsBox.className = 'callout success';
+          weakTopicsBox.innerHTML = '<strong>Отличный результат!</strong> Все 16 навыков отмечены.';
+        } else {
+          weakTopicsBox.className = 'callout warn';
+          weakTopicsBox.innerHTML = '<strong>Темы, требующие повторения (' + weakTopics.length + '):</strong><div style="margin-top: 0.45rem;">' +
+            weakTopics.map(function(t) { return '<span class="topic-pill">' + t + '</span>'; }).join('') + '</div>';
+        }
+      }
+    }
+
+    checkboxes.forEach(function(cb) { cb.addEventListener('change', updateChecklist); });
+    updateChecklist();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPage);
+  } else {
+    initPage();
+  }
+})();
+</script>
+
+</body>
+</html>
